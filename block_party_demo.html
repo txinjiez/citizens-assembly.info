@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Block Party · CB3 — What's happening on your block?</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFF8F0; --ink:#211D2E; --muted:#6E6A7C;
+  --coral:#FF6B4A; --coral-d:#E8502E; --teal:#2EC4B6;
+  --approved:#2FA866; --denied:#E5484D; --neutral:#4A7BD0; --pending:#E0A82E;
+  --card:#fff; --line:#EFE7DC; --shadow:0 6px 24px rgba(33,29,46,.10);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream)}
+#app{display:flex;flex-direction:column;height:100%}
+header{display:flex;align-items:center;gap:14px;padding:14px 20px;background:var(--cream);border-bottom:2px solid var(--line);z-index:1200}
+.logo{font-family:Fraunces,serif;font-weight:700;font-size:22px;letter-spacing:-.3px;display:flex;align-items:center;gap:9px}
+.logo .dot{width:13px;height:13px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px rgba(255,107,74,.18)}
+.tag{color:var(--muted);font-size:14px;font-weight:500}
+.tag b{color:var(--ink)}
+.spacer{flex:1}
+.pill{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600;color:var(--muted)}
+.pill b{color:var(--coral-d)}
+main{flex:1;display:flex;min-height:0}
+#map{flex:1;min-width:0}
+/* controls */
+.controls{position:absolute;top:78px;left:18px;z-index:1100;background:var(--card);border:1.5px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px 16px;width:288px}
+.controls h4{margin:0 0 10px;font-family:Fraunces,serif;font-size:15px;font-weight:600}
+.seg{display:flex;background:#F4ECE2;border-radius:11px;padding:4px;gap:4px;margin-bottom:14px}
+.seg button{flex:1;border:0;background:transparent;padding:8px;border-radius:8px;font-weight:600;font-size:13px;color:var(--muted);cursor:pointer;font-family:inherit}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.07)}
+.slabel{font-size:12.5px;color:var(--muted);font-weight:500;display:flex;justify-content:space-between;margin-bottom:6px}
+.slabel b{color:var(--ink);font-weight:700}
+.row{display:flex;align-items:center;gap:9px}
+input[type=range]{flex:1;accent-color:var(--coral)}
+.play{border:0;background:var(--coral);color:#fff;width:34px;height:34px;border-radius:50%;font-size:14px;cursor:pointer;flex:none;box-shadow:0 3px 9px rgba(255,107,74,.4)}
+.play:hover{background:var(--coral-d)}
+.legend{margin-top:13px;display:flex;flex-wrap:wrap;gap:6px 12px}
+.legend span{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.legend.heat{display:block}
+.heatbar{height:11px;border-radius:6px;width:100%;background:linear-gradient(90deg,#EBDDF7,#C8A2EC,#9B51E0,#6A1FB0)}
+.heatscale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-weight:600;margin-top:5px}
+/* marker */
+.mk{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50% 50% 50% 4px;transform:rotate(45deg);box-shadow:0 3px 8px rgba(33,29,46,.32);border:2.5px solid #fff;cursor:pointer;transition:transform .12s}
+.mk span{transform:rotate(-45deg);font-size:16px;line-height:1}
+.mk:hover{transform:rotate(45deg) scale(1.14)}
+/* panel */
+#panel{width:392px;flex:none;background:var(--card);border-left:2px solid var(--line);overflow-y:auto;padding:0}
+.welcome{padding:28px 26px}
+.welcome h2{font-family:Fraunces,serif;font-size:25px;margin:0 0 8px;line-height:1.15}
+.welcome p{color:var(--muted);font-size:14.5px;line-height:1.6;margin:0 0 16px}
+.howto{background:var(--cream);border:1.5px dashed var(--line);border-radius:14px;padding:15px 17px;font-size:13.5px;color:var(--muted);line-height:1.7}
+.howto b{color:var(--ink)}
+.detail{padding:22px 24px}
+.back{border:0;background:none;color:var(--coral-d);font-weight:600;cursor:pointer;font-size:13px;padding:0;margin-bottom:14px}
+.placehead{display:flex;align-items:flex-start;gap:11px;margin-bottom:4px}
+.placehead .em{font-size:26px;line-height:1}
+.placehead h2{font-family:Fraunces,serif;font-size:21px;margin:0;line-height:1.2}
+.badges{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 18px}
+.b{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.2px}
+.b.type{background:#EEF3FF;color:#3a5bbf}
+.b.q-exact{background:#E7F6EE;color:#1d7a47}
+.b.q-midpoint{background:#FFF3DA;color:#9a6a08}
+.b.q-partial,.b.q-unknown{background:#F1EEF4;color:#6E6A7C}
+.card2{border:1.5px solid var(--line);border-radius:15px;padding:16px 17px;margin-bottom:14px;box-shadow:0 2px 10px rgba(33,29,46,.04)}
+.card2 .when{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.card2 h3{font-family:Fraunces,serif;font-size:16.5px;margin:5px 0 12px;line-height:1.3}
+.sec{margin:11px 0}
+.sec .k{font-size:11px;font-weight:800;letter-spacing:.7px;color:var(--coral-d);margin-bottom:3px}
+.sec .v{font-size:13.7px;line-height:1.62;color:#3a3646}
+.outcome{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:13.5px;padding:7px 13px;border-radius:10px;margin-top:6px}
+.o-denied{background:#FDECEC;color:#c5343a}.o-approved{background:#E7F6EE;color:#1d7a47}
+.o-neutral{background:#EEF3FF;color:#3a5bbf}.o-pending{background:#FFF3DA;color:#9a6a08}
+.src{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-weight:600;font-size:13px;color:var(--coral-d);text-decoration:none}
+.src:hover{text-decoration:underline}
+.deferred{margin-top:8px;background:var(--cream);border-radius:12px;padding:13px 15px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.deferred .k{font-weight:800;color:#9a92a6;letter-spacing:.4px;font-size:10.5px}
+.leaflet-popup-content-wrapper{border-radius:12px}
+.footer{padding:12px 26px;color:var(--muted);font-size:11.5px;border-top:1.5px solid var(--line)}
+/* search */
+.search{position:relative;flex:1;max-width:430px;margin:0 6px}
+.search .si{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.55;pointer-events:none}
+.search input{width:100%;padding:10px 34px 10px 37px;border:1.5px solid var(--line);border-radius:999px;font-family:inherit;font-size:14px;background:#fff;color:var(--ink)}
+.search input::placeholder{color:#A8A2B4}
+.search input:focus{outline:none;border-color:var(--coral);box-shadow:0 0 0 3px rgba(255,107,74,.15)}
+.qx{position:absolute;right:9px;top:50%;transform:translateY(-50%);border:0;background:#EFE5DA;color:var(--muted);width:23px;height:23px;border-radius:50%;cursor:pointer;font-size:15px;line-height:1;display:none}
+.qx.show{display:flex;align-items:center;justify-content:center}
+.results{position:absolute;top:48px;left:0;right:0;background:#fff;border:1.5px solid var(--line);border-radius:14px;box-shadow:var(--shadow);max-height:340px;overflow-y:auto;z-index:1400;display:none}
+.results.show{display:block}
+.results .r{padding:11px 15px;border-bottom:1px solid var(--line);cursor:pointer}
+.results .r:hover{background:var(--cream)}
+.results .r:last-child{border-bottom:0}
+.results .r .rn{font-weight:600;font-size:13.5px;display:flex;align-items:center;gap:7px}
+.results .r .rs{font-size:12px;color:var(--muted);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.results .empty{padding:18px;color:var(--muted);font-size:13px;text-align:center}
+.results .hd{padding:9px 15px;font-size:11px;font-weight:700;letter-spacing:.5px;color:var(--muted);text-transform:uppercase;background:var(--cream);position:sticky;top:0}
+.controls.dim .row,.controls.dim .slabel{opacity:.4;pointer-events:none}
+@media(max-width:820px){#panel{position:absolute;right:0;top:0;bottom:0;z-index:1300;box-shadow:-8px 0 28px rgba(0,0,0,.12)}.search{max-width:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="logo"><span class="dot"></span>Block&nbsp;Party</div>
+    <div class="tag">Community Board 3 · <b>What's happening on your block?</b></div>
+    <div class="search">
+      <span class="si">🔍</span>
+      <input id="q" type="text" autocomplete="off" placeholder="Search a place, decision, or motion…"/>
+      <button id="qx" class="qx" title="Clear">×</button>
+      <div id="results" class="results"></div>
+    </div>
+    <div class="pill"><b id="pCount">0</b> places · <b id="rCount">0</b> board actions</div>
+  </header>
+  <main>
+    <div id="map"></div>
+    <div class="controls">
+      <h4>🗺️ Explore the district</h4>
+      <div class="seg">
+        <button id="bPins" class="on">📍 Pins</button>
+        <button id="bHeat">🔥 Heatmap</button>
+      </div>
+      <div class="slabel">Board actions through <b id="yrLab">—</b></div>
+      <div class="row">
+        <button class="play" id="play" title="Play through time">▶</button>
+        <input type="range" id="yr" min="0" max="0" value="0"/>
+      </div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <aside id="panel"></aside>
+  </main>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+<script>
+const DB = {"places":[{"lat":40.71828,"lon":-73.98622,"type":"ADDRESS","quality":null,"name":"148-150 Delancey Street, Manhattan","resolutions":[{"title":"Community Board 3 Recommends Denial of Liquor License for 189 East Broadway Unless Applicant Agrees to Stipulations","context":"LJP Productions LLC (d/b/a TBD) applied for a full on\u2011premises liquor license for a seafood restaurant at 189 East Broadway with indoor seating, a bar, and outdoor seating under the Open Restaurants program. Neighbors showed both strong support (including a nearby petition) and opposition, while the area already has several nearby liquor licenses and stakeholders raised concerns about late hours, outdoor noise, and event activity.","action":"Community Board 3 voted to recommend denial of the application unless the applicant signs notarized stipulations that restrict hours and outdoor operations, require continuous kitchen service, prohibit live music/DJs and promoted events, limit other noise and crowding, and provide a resident complaint number and other operational controls.","outcome":null,"passed":null,"votes":{"yes":null,"no":null,"abs":null,"pnv":null},"date":"2023-06-01","url":"https://www.nyc.gov/assets/manhattancb3/downloads/minutes/2023/minutes2023-06.pdf","mention":"148-150 Delancey St"}]},{"lat":40.71396,"lon":-73.98882,"type":"ADDRESS","quality":null,"name":"189 East Broadway, Manhattan","resolutions":[{"title":"Community Board 3 Recommends Denial of Liquor License for 189 East Broadway Unless Applicant Agrees to Stipulations","context":"LJP Productions LLC (d/b/a TBD) applied for a full on\u2011premises liquor license for a seafood restaurant at 189 East Broadway with indoor seating, a bar, and outdoor seating under the Open Restaurants program. Neighbors showed both strong support (including a nearby petition) and opposition, while the area already has several nearby liquor licenses and stakeholders raised concerns about late hours, outdoor noise, and event activity.","action":"Community Board 3 voted to recommend denial of the application unless the applicant signs notarized stipulations that restrict hours and outdoor operations, require continuous kitchen service, prohibit live music/DJs and promoted events, limit other noise and crowding, and provide a resident complaint number and other operational controls.","outcome":null,"passed":null,"votes":{"yes":null,"no":null,"abs":null,"pnv":null},"date":"2023-06-01","url":"https://www.nyc.gov/assets/manhattancb3/downloads/minutes/2023/minutes2023-06.pdf","mention":"189 East Broadway"}]},{"lat":40.7153,"lon":-73.99892,"type":"ADDRESS","quality":null,"name":"45 Mott St, New York, NY","resolutions":[{"title":"Community Board 3 to Deny License Upgrade at 45 Mott St. Unless Applicant Agrees to Stipulations","context":"Tea Bistro Inc., doing business as Basement (formerly Cha Chang Tang), applied to alter its on\u2011premise liquor license at 45 Mott St. to reconfigure bars, add DJs, and change seating; the site has operated under stipulations since 2014 and has generated 15 commercial 311 complaints and a recent SLA violation. Neighbors and the board cited concerns about noise, crowding, late\u2011night activity, proximity to other liquor licenses and a nearby school, making the application important to neighborhood quality of life and public safety.","action":"Community Board 3 recommended denial of the requested upgrade and change in method of operation unless the applicant signs notarized stipulations that, among other requirements, limit hours (close by 2:00 A.M. Sun\u2013Wed, 4:00 A.M. Thu\u2013Sat), require operation as a restaurant with a full kitchen, prohibit outdoor commercial use and pub crawls, impose a closed fa\u00e7ade and entertainment limits, and provide a resident complaint phone number.","outcome":null,"passed":null,"votes":{"yes":null,"no":null,"abs":null,"pnv":null},"date":"2023-03-01","url":"https://www.nyc.gov/assets/manhattancb3/downloads/minutes/2023/minutes2023-03.pdf","mention":"45 Mott St., between Pell and Bayard St."}]},{"lat":40.71636,"lon":-74.0006,"type":"ADDRESS","quality":null,"name":"124-125 White Street, Manhattan","resolutions":[{"title":"Community Board 3 urges major mitigations for proposed Manhattan detention facility at 124\u2013125 White Street","context":"The City proposes a borough-based Manhattan detention facility to replace the current \"Tombs\" at 124\u2013125 White Street; the draft plan calls for a hyper-dense, 1,437\u2011bed vertical jail that would affect adjacent Chinatown and Community District 3, including a low\u2011income senior residence, small businesses, Columbus Park, and historic buildings. CB3 says the project matters because of potential harms to vulnerable seniors and residents, local businesses, neighborhood character, public health, traffic, and because the project is subject to ULURP public review.","action":"CB3 adopted a resolution listing detailed mitigation demands \u2014 chiefly reducing the facility's scale and capacity, moving specialized mental\u2011health and drug treatment off\u2011site, protecting and compensating Chung Pak senior housing and displaced businesses, requiring construction, air\u2011quality, traffic and placard\u2011enforcement plans, preserving historic resources, and creating a community oversight task force with Board representation \u2014 and forwarded the resolution to Community Board 1 for inclusion in the ULURP response and for binding conditions in project approvals.","outcome":null,"passed":null,"votes":{"yes":null,"no":null,"abs":null,"pnv":null},"date":"2019-04-01","url":"https://www.nyc.gov/assets/manhattancb3/downloads/minutes/minutes2019-04.pdf","mention":"124-125 White Street"}]},{"lat":40.71515,"lon":-74.00124,"type":"ADDRESS","quality":null,"name":"80 Centre Street, Manhattan","resolutions":[{"title":"Community Board 3 urges major mitigations for proposed Manhattan detention facility at 124\u2013125 White Street","context":"The City proposes a borough-based Manhattan detention facility to replace the current \"Tombs\" at 124\u2013125 White Street; the draft plan calls for a hyper-dense, 1,437\u2011bed vertical jail that would affect adjacent Chinatown and Community District 3, including a low\u2011income senior residence, small businesses, Columbus Park, and historic buildings. CB3 says the project matters because of potential harms to vulnerable seniors and residents, local businesses, neighborhood character, public health, traffic, and because the project is subject to ULURP public review.","action":"CB3 adopted a resolution listing detailed mitigation demands \u2014 chiefly reducing the facility's scale and capacity, moving specialized mental\u2011health and drug treatment off\u2011site, protecting and compensating Chung Pak senior housing and displaced businesses, requiring construction, air\u2011quality, traffic and placard\u2011enforcement plans, preserving historic resources, and creating a community oversight task force with Board representation \u2014 and forwarded the resolution to Community Board 1 for inclusion in the ULURP response and for binding conditions in project approvals.","outcome":null,"passed":null,"votes":{"yes":null,"no":null,"abs":null,"pnv":null},"date":"2019-04-01","url":"https://www.nyc.gov/assets/manhattancb3/downloads/minutes/minutes2019-04.pdf","mention":"80 Centre Street"}]},{"lat":40.71426,"lon":-73.9977,"type":"BLOCKFACE","quality":"exact","name":"Doyers Street, Manhattan","resolutions":[{"title":"Community Board 3 approves summer 2017 seasonal closure and Friday Shared Streets program in Chinatown","context":"The NYC Department of Transportation, working with the Chinatown BID, proposed a summer program including a full seasonal closure of most of Doyers Street (July 16\u2013Sept 30, pending resurfacing) and Friday evening Shared Street designations on Mott, Pell, and Mosco Streets, using signage, planters, bike corrals and street activations. The plan targets very narrow, historic streets with limited sidewalks to improve public space and street life while accounting for circulation, emergency access, sanitation, deliveries and parking.","action":"Community Board 3 voted to approve the DOT/BID programming for the Doyers seasonal closure and the Friday evening Shared Streets on Mott, Pell and Mosco for summer 2017.","outcome":null,"passed":null,"votes":{"yes":null,"no":null,"abs":null,"pnv":null},"date":"2017-06-01","url":"https://www.nyc.gov/assets/manhattancb3/downloads/minutes/minutes2017-06.pdf","mention":"Doyers Street"}]},{"lat":40.72888,"lon":-73.98793,"type":"ADDRESS","quality":null,"name":"37 Saint Marks Place, Manhattan","resolutions":[{"title":"Community Board 3 recommends denying wine-beer license for 37 Saint Marks Place unless applicant signs operating stipulations","context":"The board reviewed an application for a wine-beer license for 98 Favor Taste Restaurant at 37 Saint Marks Place in an area with numerous existing liquor licenses. Members expressed concern about neighborhood impacts but noted the applicant\u2019s experience operating two similar licensed businesses, including one in the district with no prior complaints, and the applicant\u2019s plan to operate as an early-closing restaurant.","action":"CB3 voted to recommend denial to the SLA unless the applicant submits signed, notarized stipulations imposing 14 conditions\u2014including operating as a full-service Chinese/Korean restaurant with kitchen open during hours, hours limited to 11:00 A.M.\u201312:00 A.M., no outdoor commercial areas, no live music or happy hours, and a posted complaint phone number\u2014and indicated it would only support the license if those conditions are agreed to.","outcome":null,"passed":null,"votes":{"yes":null,"no":null,"abs":null,"pnv":null},"date":"2016-07-01","url":"https://www.nyc.gov/assets/manhattancb3/downloads/minutes/minutes2016-07.pdf","mention":"37 Saint Marks Place"}]},{"lat":40.71624,"lon":-73.99978,"type":"ADDRESS","quality":null,"name":"104 Bayard Street, Manhattan","resolutions":[{"title":"Community Board 3 recommends denying Winnies NYC\u2019s full on\u2011premise liquor license at 104 Bayard Street","context":"Winnies NYC LLC applied for a full on\u2011premise liquor license for the premises at 104 Bayard Street (between Mulberry and Baxter). Community Board 3 sought a series of signed, notarized stipulations\u2014covering hours of operation, continuous full\u2011service kitchen, door/window closure and soundproofing, no outdoor commercial use or live/paid performances, limits on promotions, and procedures for resident complaints\u2014to mitigate noise, safety and quality\u2011of\u2011life impacts on the neighborhood.","action":"The board voted to recommend denial of the liquor license application because the applicant declined to agree to the required notarized stipulations as conditions of the license.","outcome":null,"passed":null,"votes":{"yes":null,"no":null,"abs":null,"pnv":null},"date":"2016-01-01","url":"https://www.nyc.gov/assets/manhattancb3/downloads/minutes/minutes2016-01.pdf","mention":"104 Bayard Street"}]},{"lat":40.73244,"lon":-73.98577,"type":"ADDRESS","quality":null,"name":"238 East 14th Street, Manhattan","resolutions":[{"title":"Community Board 3 will deny wine-and-beer license for 238 East 14th Street unless applicant accepts strict operating stipulations","context":"Jood Inc. sought a full on\u2011premise liquor license to operate a continental restaurant at 238 East 14th Street, but Community Board 3 raised concerns because the location previously operated as a deli, is near numerous full\u2011service licensed establishments, and the applicant lacks experience. The board says the change from a retail deli to a full\u2011service drinking establishment and late hours could affect neighborhood quality of life and sought assurances before a license is granted.","action":"The board voted to deny the wine\u2011and\u2011beer application unless the applicant signs notarized stipulations requiring it to operate as a full\u2011service continental restaurant with specified hours (7:00 AM\u201312:00 AM Sun\u2013Wed, 7:00 AM\u20132:00 AM Thu\u2013Sat), keep a kitchen open until 30 minutes before close, prohibit commercial outdoor operations, close doors/windows at 10:00 PM or during amplified performances, limit music to ambient recorded music with no DJs or live/promoted events, restrict happy hours to 7:00 PM, prohibit pub crawls/party buses and exterior lines, post the stipulations onsite, provide a resident complaint phone number, and seek board approval for any operational changes.","outcome":null,"passed":null,"votes":{"yes":null,"no":null,"abs":null,"pnv":null},"date":"2015-09-01","url":"https://www.nyc.gov/assets/manhattancb3/downloads/minutes/minutes2015-09.pdf","mention":"238 East 14th Street"}]},{"lat":40.73235,"lon":-73.98495,"type":"INTERSECTION","quality":"exact","name":"East 14th Street and Second Avenue","resolutions":[{"title":"Community Board 3 will deny wine-and-beer license for 238 East 14th Street unless applicant accepts strict operating stipulations","context":"Jood Inc. sought a full on\u2011premise liquor license to operate a continental restaurant at 238 East 14th Street, but Community Board 3 raised concerns because the location previously operated as a deli, is near numerous full\u2011service licensed establishments, and the applicant lacks experience. The board says the change from a retail deli to a full\u2011service drinking establishment and late hours could affect neighborhood quality of life and sought assurances before a license is granted.","action":"The board voted to deny the wine\u2011and\u2011beer application unless the applicant signs notarized stipulations requiring it to operate as a full\u2011service continental restaurant with specified hours (7:00 AM\u201312:00 AM Sun\u2013Wed, 7:00 AM\u20132:00 AM Thu\u2013Sat), keep a kitchen open until 30 minutes before close, prohibit commercial outdoor operations, close doors/windows at 10:00 PM or during amplified performances, limit music to ambient recorded music with no DJs or live/promoted events, restrict happy hours to 7:00 PM, prohibit pub crawls/party buses and exterior lines, post the stipulations onsite, provide a resident complaint phone number, and seek board approval for any operational changes.","outcome":null,"passed":null,"votes":{"yes":null,"no":null,"abs":null,"pnv":null},"date":"2015-09-01","url":"https://www.nyc.gov/assets/manhattancb3/downloads/minutes/minutes2015-09.pdf","mention":"East 14th Street and Second Avenue"}]},{"lat":40.71017,"lon":-73.98233,"type":"AREA","quality":null,"name":"Pier 42, Manhattan","resolutions":[{"title":"Community Board 3 approves Pier 42 conceptual master plan and Phase I to advance to Design Commission","context":"NYC Parks and consultant Mathews Nielsen solicited public input on design options for Pier 42, with the community and CB3 favoring a plan that maximizes open recreational space while partially retaining the existing shed to reduce costs. The proposed master plan includes retained shed framing at the entrance, grassy knolls, wetlands for storm resiliency, pilings for shellfish nurseries, a small comfort station and food kiosk, a playground, and a possible kayak launch, with Phase I constrained by an estimated $9 million budget.","action":"CB3 approved the conceptual master plan and Phase I to be submitted to the Design Commission and to move forward with more detailed cost and work scoping over the next year.","outcome":null,"passed":null,"votes":{"yes":null,"no":null,"abs":null,"pnv":null},"date":"2013-12-01","url":"https://www.nyc.gov/assets/manhattancb3/downloads/minutes/minutes2013-12.pdf","mention":"Pier 42"}]}],"stats":{"places":11,"resolutions":11,"by_type":{"ADDRESS":8,"BLOCKFACE":1,"INTERSECTION":1,"AREA":1},"by_quality":{"unknown":9,"exact":2},"date_min":"2013-12-01","date_max":"2023-06-01","outcomes":{"\u2014":11}}};
+const PLACES = DB.places;
+
+function emojiFor(t){t=(t||'').toLowerCase();
+  if(/liquor|licens|\bbar\b|beer|wine|alcohol|\bsla\b|restaurant|cafe|tavern|bistro|eatery|food/.test(t))return'🍸';
+  if(/build|construc|develop|zoning|ulurp|varian|stor(y|ies)|demolit|landmark|facade/.test(t))return'🏗️';
+  if(/park|pier|esplanade|waterfront|plaza|garden|playground|\btree|green/.test(t))return'🌳';
+  if(/sidewalk|street|curb|traffic|\bbike|pedestrian|crosswalk|roadway|parking|transit|\bbus\b/.test(t))return'🚦';
+  if(/sign|awning|storefront|vend|market/.test(t))return'🪧';
+  return'📍';}
+function outcomeFor(t){t=(t||'').toLowerCase();
+  if(/den(y|ial|ied)|oppos|against|disapprov|reject/.test(t))return'denied';
+  if(/approv|grant|\bsupport|in favor|endors|recommend.{0,12}(approv|grant)/.test(t))return'approved';
+  return'neutral';}
+const OCOL={denied:getCss('--denied'),approved:getCss('--approved'),neutral:getCss('--neutral'),pending:getCss('--pending')};
+function getCss(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
+function years(){const s=new Set();PLACES.forEach(p=>p.resolutions.forEach(r=>{if(r.date)s.add(+r.date.slice(0,4));}));return[...s].sort();}
+const YEARS=years(), YMIN=YEARS[0], YMAX=YEARS[YEARS.length-1];
+
+const map=L.map('map',{zoomControl:true,scrollWheelZoom:true}).setView([40.7155,-73.989],14);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
+  {attribution:'© OpenStreetMap, © CARTO',subdomains:'abcd',maxZoom:20}).addTo(map);
+
+let markers=[], heat=null, mode='pins', searchQuery='';
+// searchable text per place: name + type + every resolution's title/context/action/mention + outcome
+function placeBlob(p){
+  if(p._blob) return p._blob;
+  let s=(p.name+' '+p.type+' ').toLowerCase();
+  p.resolutions.forEach(r=>{
+    s+=((r.title||'')+' '+(r.context||'')+' '+(r.action||'')+' '+(r.mention||'')+' '+(r.outcome||'')+' '
+        +outcomeFor((r.title||'')+' '+(r.action||''))+' ').toLowerCase();
+  });
+  return p._blob=s;
+}
+function placeSentiment(p){return outcomeFor((p.resolutions[0].title||'')+' '+(p.resolutions[0].action||''));}
+function placeEmoji(p){const r=p.resolutions[0];return emojiFor((r.title||'')+' '+(r.context||'')+' '+(r.action||''));}
+
+function updateLegend(){
+  const el=document.getElementById('legend');
+  if(mode==='heat'){
+    el.className='legend heat';
+    el.innerHTML=`<div style="font-size:12px;color:var(--muted);font-weight:600;margin-bottom:6px">Board activity density</div>
+      <div class="heatbar"></div>
+      <div class="heatscale"><span>Quieter</span><span>Busier</span></div>`;
+  }else{
+    el.className='legend';
+    el.innerHTML=`<span><i style="background:var(--denied)"></i>Denied</span>
+      <span><i style="background:var(--approved)"></i>Approved</span>
+      <span><i style="background:var(--neutral)"></i>Discussed</span>`;
+  }
+}
+function build(){
+  markers.forEach(m=>map.removeLayer(m));markers=[];
+  if(heat){map.removeLayer(heat);heat=null;}
+  updateLegend();
+  const q=searchQuery.trim().toLowerCase();
+  const yr=YEARS[+document.getElementById('yr').value];
+  document.getElementById('yrLab').textContent=yr;
+  let vis;
+  if(q){            // search is global — ignore the year filter so anything can be found
+    vis=PLACES.filter(p=>placeBlob(p).includes(q)).map(p=>({p,res:p.resolutions}));
+  }else{
+    vis=PLACES.map(p=>({p,res:p.resolutions.filter(r=>r.date&&+r.date.slice(0,4)<=yr)}))
+              .filter(x=>x.res.length>0);
+  }
+  document.getElementById('pCount').textContent=vis.length;
+  document.getElementById('rCount').textContent=vis.reduce((a,x)=>a+x.res.length,0);
+  if(mode==='heat'){
+    heat=L.heatLayer(vis.map(x=>[x.p.lat,x.p.lon,Math.min(1,.4+x.res.length*.3)]),
+      {radius:38,blur:26,maxZoom:16,gradient:{.2:'#EBDDF7',.45:'#C8A2EC',.7:'#9B51E0',1:'#6A1FB0'}}).addTo(map);
+    return;
+  }
+  vis.forEach(({p,res})=>{
+    const col=OCOL[placeSentiment(p)];
+    const icon=L.divIcon({className:'',html:`<div class="mk" style="background:${col}"><span>${placeEmoji(p)}</span></div>`,
+      iconSize:[34,34],iconAnchor:[17,33]});
+    const m=L.marker([p.lat,p.lon],{icon}).addTo(map);
+    m.on('click',()=>showPlace(p,res));
+    markers.push(m);
+  });
+}
+function fmtDate(d){if(!d)return'Date n/a';return new Date(d+'T00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'});}
+function esc(s){return(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+
+function showPlace(p,res){
+  res=res||p.resolutions;
+  const oc=placeSentiment(p), q=(p.quality||'unknown').toLowerCase();
+  const cards=res.map(r=>{
+    const o=outcomeFor((r.title||'')+' '+(r.action||''));
+    const oLab={denied:'👎 Recommended denial',approved:'👍 Recommended approval',neutral:'💬 Discussed / advised'}[o];
+    const v=r.votes||{}; const hasV=[v.yes,v.no,v.abs,v.pnv].some(x=>x!=null&&x!=='');
+    return `<div class="card2">
+      <div class="when">${fmtDate(r.date)}</div>
+      <h3>${esc(r.title||'Untitled board action')}</h3>
+      ${r.context?`<div class="sec"><div class="k">WHAT'S GOING ON</div><div class="v">${esc(r.context)}</div></div>`:''}
+      ${r.action?`<div class="sec"><div class="k">WHAT THE BOARD DID</div><div class="v">${esc(r.action)}</div></div>`:''}
+      <div class="outcome o-${o}">${oLab}</div>
+      ${hasV?`<div class="sec" style="margin-top:10px"><div class="k">VOTE</div><div class="v">✅ ${v.yes||0} yes · ❌ ${v.no||0} no · 🙊 ${v.abs||0} abstain · ${v.pnv||0} present-not-voting</div></div>`:''}
+      ${r.url?`<a class="src" href="${esc(r.url)}" target="_blank">📄 Read the meeting minutes →</a>`:''}
+      <div class="deferred"><div class="k">COMING SOON</div>Neighbor reactions, topic tags & the for/against breakdown — unlocked when meeting transcripts are linked.</div>
+    </div>`;}).join('');
+  document.getElementById('panel').innerHTML=`<div class="detail">
+    <button class="back" onclick="welcome()">← Back to the map</button>
+    <div class="placehead"><div class="em">${placeEmoji(p)}</div><h2>${esc(p.name)}</h2></div>
+    <div class="badges">
+      <span class="b type">${esc(p.type)}</span>
+      <span class="b q-${q}">📡 geocode: ${q}</span>
+      <span class="b type" style="background:#FCEEEA;color:#c5343a">${res.length} board action${res.length>1?'s':''}</span>
+    </div>
+    ${cards}
+  </div>`;
+  map.panTo([p.lat,p.lon],{animate:true});
+}
+function welcome(){
+  document.getElementById('panel').innerHTML=`<div class="welcome">
+    <h2>Your neighborhood,<br>one pin at a time 📍</h2>
+    <p>Community Board 3 covers the Lower East Side, Chinatown & East Village. Every pin is a place the board took action — a liquor license, a building, a street change. <b>Tap one</b> to see what happened, in plain language.</p>
+    <div class="howto">
+      <b>Try this →</b><br>
+      🔥 Flip to <b>Heatmap</b> to spot the busiest blocks.<br>
+      ▶ Hit <b>play</b> to watch a decade of board activity unfold.<br>
+      📄 Open any action's <b>meeting minutes</b> for the source.
+    </div>
+  </div>
+  <div class="footer">Demo over ${PLACES.length} geocoded CB3 locations · ${YMIN}–${YMAX}. Pins colored by inferred outcome; outcomes & votes shown when present in the data.</div>`;
+}
+
+// controls
+document.getElementById('bPins').onclick=()=>{mode='pins';toggle('bPins','bHeat');build();};
+document.getElementById('bHeat').onclick=()=>{mode='heat';toggle('bHeat','bPins');build();};
+function toggle(on,off){document.getElementById(on).classList.add('on');document.getElementById(off).classList.remove('on');}
+const yr=document.getElementById('yr');yr.max=YEARS.length-1;yr.value=YEARS.length-1;
+yr.oninput=build;
+let timer=null;
+document.getElementById('play').onclick=function(){
+  if(timer){clearInterval(timer);timer=null;this.textContent='▶';return;}
+  this.textContent='⏸';yr.value=0;build();
+  timer=setInterval(()=>{if(+yr.value>=YEARS.length-1){clearInterval(timer);timer=null;document.getElementById('play').textContent='▶';return;}
+    yr.value=+yr.value+1;build();},850);
+};
+// ---- search ----
+const qIn=document.getElementById('q'), qx=document.getElementById('qx'),
+      resBox=document.getElementById('results'), ctrls=document.querySelector('.controls');
+function snippet(p,q){
+  for(const r of p.resolutions){
+    const t=r.title||r.action||'';
+    if((t).toLowerCase().includes(q)||(r.context||'').toLowerCase().includes(q)) return t;
+  }
+  return p.resolutions[0]?.title||'';
+}
+function renderResults(){
+  const q=searchQuery.trim().toLowerCase();
+  if(!q){resBox.classList.remove('show');return;}
+  const hits=PLACES.filter(p=>placeBlob(p).includes(q));
+  if(!hits.length){resBox.innerHTML='<div class="empty">No matches — try a street, “liquor license”, “denial”…</div>';resBox.classList.add('show');return;}
+  resBox.innerHTML=`<div class="hd">${hits.length} match${hits.length>1?'es':''}</div>`+
+    hits.slice(0,15).map((p,i)=>`<div class="r" data-i="${i}">
+      <div class="rn">${placeEmoji(p)} ${esc(p.name)}</div>
+      <div class="rs">${esc(snippet(p,q))}</div></div>`).join('');
+  resBox.classList.add('show');
+  [...resBox.querySelectorAll('.r')].forEach((el,i)=>el.onclick=()=>{
+    const p=hits[+el.dataset.i]; resBox.classList.remove('show');
+    map.setView([p.lat,p.lon],16,{animate:true}); showPlace(p);
+  });
+}
+qIn.oninput=()=>{
+  searchQuery=qIn.value;
+  qx.classList.toggle('show',!!searchQuery);
+  const active=!!searchQuery.trim();
+  yr.disabled=active; ctrls.classList.toggle('dim',active);
+  if(active&&timer){clearInterval(timer);timer=null;document.getElementById('play').textContent='▶';}
+  renderResults(); build();
+};
+qx.onclick=()=>{qIn.value='';searchQuery='';qx.classList.remove('show');resBox.classList.remove('show');
+  yr.disabled=false;ctrls.classList.remove('dim');build();qIn.focus();};
+qIn.onfocus=renderResults;
+document.addEventListener('click',e=>{if(!e.target.closest('.search'))resBox.classList.remove('show');});
+qIn.addEventListener('keydown',e=>{if(e.key==='Escape')qx.onclick();});
+
+welcome();build();
+</script>
+</body>
+</html>
