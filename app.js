@@ -146,26 +146,25 @@
       el.classList.toggle('selected', Number(el.dataset.id) === id);
     });
 
-    renderCard(item);
-
-    if (!fromRoster) {
-      map.panTo([item.lat, item.lng]);
+    if (fromRoster) {
+      openModal(item);
+      return;
     }
+
+    renderCard(item);
+    map.panTo([item.lat, item.lng]);
     document.getElementById('panel').scrollTop = 0;
     if (window.innerWidth <= 940) {
       document.getElementById('panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
 
-  function renderCard(item) {
-    panelEmptyEl.style.display = 'none';
-    cardEl.classList.add('active');
-
+  function cardHTML(item) {
     const links = [];
     if (item.website) links.push(`<a href="${item.website}" target="_blank" rel="noopener">Assembly website &nearr;</a>`);
     if (item.finalReportUrl) links.push(`<a href="${item.finalReportUrl}" target="_blank" rel="noopener">Final report &nearr;</a>`);
 
-    cardEl.innerHTML = `
+    return `
       <div class="card-eyebrow">
         <span class="status-chip" style="background:${colorFor(item.status)}; color:${textColorFor(item.status)}"><span class="hexdot"></span>${escapeHtml(item.status)}</span>
         <span class="scope-pill">${escapeHtml(item.scope || 'Scope unrecorded')}</span>
@@ -173,8 +172,9 @@
       <h2>${escapeHtml(item.name)}</h2>
       <div class="loc">${escapeHtml(locationLabel(item))}${item.yearStarted ? ' &middot; ' + item.yearStarted : ''}</div>
 
+      ${item.description ? `<p class="description-block">${escapeHtml(item.description)}</p>` : ''}
       ${item.mandate ? `<div class="mandate-block">${escapeHtml(item.mandate)}</div>`
-        : (item.mainTopic ? `<div class="mandate-block">Topic: ${escapeHtml(item.mainTopic)}</div>` : '')}
+        : (!item.description && item.mainTopic ? `<div class="mandate-block">Topic: ${escapeHtml(item.mainTopic)}</div>` : '')}
 
       <div class="facts">
         ${fact('Main topic', item.mainTopic)}
@@ -204,14 +204,62 @@
     `;
   }
 
+  function renderCard(item) {
+    panelEmptyEl.style.display = 'none';
+    cardEl.classList.add('active');
+    cardEl.innerHTML = cardHTML(item);
+  }
+
+  // ---------- Modal (directory clicks) ----------
+  const modalOverlayEl = document.getElementById('modalOverlay');
+  const modalCardEl = document.getElementById('modalCard');
+
+  function openModal(item) {
+    modalCardEl.innerHTML = cardHTML(item);
+    modalOverlayEl.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    modalCardEl.scrollTop = 0;
+  }
+
+  function closeModal() {
+    modalOverlayEl.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  modalOverlayEl.addEventListener('click', e => {
+    if (e.target === modalOverlayEl) closeModal();
+  });
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && modalOverlayEl.classList.contains('open')) closeModal();
+  });
+
   // ---------- Filters ----------
   const filtersEl = document.getElementById('filters');
   let activeFilter = 'All';
 
-  const filterOptions = ['All', ...STATUS_ORDER.filter(s => statusCounts[s])];
+  const FILTER_GROUPS = {
+    'All': null,
+    'Ongoing / Recruiting': ['Ongoing', 'Recruiting'],
+    'Completed': ['Completed'],
+    'Paused': ['Paused'],
+    'Unconfirmed': ['Unconfirmed']
+  };
+
+  function groupCount(statuses) {
+    return statuses.reduce((sum, s) => sum + (statusCounts[s] || 0), 0);
+  }
+
+  const filterOptions = Object.keys(FILTER_GROUPS).filter(f =>
+    f === 'All' || groupCount(FILTER_GROUPS[f]) > 0
+  );
   filtersEl.innerHTML = filterOptions.map(f =>
-    `<button class="filter-btn${f === 'All' ? ' active' : ''}" data-filter="${f}">${f}${f !== 'All' ? ` (${statusCounts[f]})` : ''}</button>`
+    `<button class="filter-btn${f === 'All' ? ' active' : ''}" data-filter="${f}">${f}${f !== 'All' ? ` (${groupCount(FILTER_GROUPS[f])})` : ''}</button>`
   ).join('');
+
+  function matchesFilter(status) {
+    return activeFilter === 'All' || FILTER_GROUPS[activeFilter].includes(status);
+  }
 
   filtersEl.addEventListener('click', e => {
     const btn = e.target.closest('.filter-btn');
@@ -221,7 +269,7 @@
     renderRoster();
     Object.keys(markers).forEach(k => {
       const d = DATA.find(x => x.id === Number(k));
-      const visible = activeFilter === 'All' || d.status === activeFilter;
+      const visible = matchesFilter(d.status);
       const el = markers[k].getElement();
       if (el) el.style.display = visible ? '' : 'none';
     });
@@ -231,11 +279,12 @@
   const rosterGridEl = document.getElementById('rosterGrid');
 
   function renderRoster() {
-    const list = DATA.filter(d => activeFilter === 'All' || d.status === activeFilter);
-    rosterGridEl.innerHTML = list.map(item => `
+    const list = DATA.filter(d => matchesFilter(d.status))
+      .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+    rosterGridEl.innerHTML = list.map((item, i) => `
       <div class="roster-item${item.id === selectedId ? ' selected' : ''}" data-id="${item.id}">
         <div class="ri-top">
-          <span class="ri-num">No. ${String(item.id + 1).padStart(2, '0')}</span>
+          <span class="ri-num">No. ${String(i + 1).padStart(2, '0')}</span>
           <span class="status-tag" style="background:${colorFor(item.status)}; color:${textColorFor(item.status)}"><span class="hexdot"></span>${escapeHtml(item.status)}</span>
         </div>
         <h4>${escapeHtml(item.name)}</h4>
