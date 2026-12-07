@@ -1,0 +1,51 @@
+{
+  "_how_to": "Add an entry per assembly whose real invitation letter you have, keyed by its exact Assembly Name. 'file' is an image (jpg or png) in assets/letters/. 'source' is shown under the letter. Blur or crop out the recipient's name and address before adding a scan.",
+  "_example": {
+    "file": "assets/letters/connecticut-citizens-assembly-on-property-taxes.jpg",
+    "source": "Invitation mailed by the Connecticut Citizens' Assembly, 2026. Recipient details removed."
+  },
+  "Milwaukie Citizens Jury": {
+    "file": "assets/letters/milwaukie-citizens-jury.png",
+    "source": "Invitation letter, June 24, 2019 (template copy; 4 pages).",
+    "pdf": "media/invitation/2019MilwaukiePanelistRecruitmentLetter-190627.pdf"
+  },
+  "Eugene Civic Assembly on Housing": {
+    "file": "assets/letters/eugene-civic-assembly-on-housing.png",
+    "source": "Invitation letter, October 13, 2020 (template copy; 4 pages).",
+    "pdf": "media/invitation/2020-Eugene-Panelist-Recruitment-Letter-v2.pdf"
+  },
+  "Deschutes Civic Assembly on Youth Homelessness": {
+    "file": "assets/letters/deschutes-civic-assembly-on-youth-homelessness.png",
+    "source": "Invitation letter, 2024 (redacted).",
+    "pdf": "media/invitation/240617-Deschutes-Invitation-Letter-v7_rdct.pdf"
+  },
+  "Hughes Civic Assembly": {
+    "file": "assets/letters/hughes-civic-assembly.png",
+    "source": "Invitation postcard, 2025 (2 sides).",
+    "pdf": "media/invitation/25-27374-Civic-Assembly-Postcard-v2-1.pdf"
+  },
+  "Oakland Civic Assembly on Transforming Oakland’s Vacant Spaces": {
+    "file": "assets/letters/oakland-civic-assembly-on-transforming-oakland-s-vacant-spaces.png",
+    "source": "Invitation postcard (front), 2026."
+  },
+  "Maine Citizens' Assembly on Education Priorities 2026": {
+    "file": "assets/letters/maine-citizens-assembly-on-education-priorities-2026.png",
+    "source": "Invitation letter, April 6, 2026 (3 pages).",
+    "pdf": "media/invitation/MMA Citizens' Assembly Invite - Attachment 1.pdf"
+  },
+  "Oregon Citizen Assembly Pilot on COVID-19 Recovery": {
+    "file": "assets/letters/oregon-citizen-assembly-pilot-on-covid-19-recovery.png",
+    "source": "Invitation postcard, 2020 (2 sides).",
+    "pdf": "media/invitation/POSTCARD-IN-PPT_COVID-Panel-Recruitment.pdf"
+  },
+  "Petaluma Fairgrounds Civic Assembly": {
+    "file": "assets/letters/petaluma-fairgrounds-civic-assembly.png",
+    "source": "Invitation mailer, 2022 (12 pages).",
+    "pdf": "media/invitation/Petaluma-Invitation-Mailer.pdf"
+  },
+  "Connecticut Citizens' Assembly on Property Taxes": {
+    "file": "assets/letters/connecticut-citizens-assembly-on-property-taxes.png",
+    "source": "Invitation letter, 2026 (template copy; 2 pages).",
+    "pdf": "media/invitation/invitation-letter (CTCA).pdf"
+  }
+}

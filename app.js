@@ -58,10 +58,11 @@
     maxZoom: 12
   }).setView([39.5, -98.5], 4);
 
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-    subdomains: 'abcd',
-    maxZoom: 19
+  // CARTO basemaps now require an API key (tiles render as "API KEY REQUIRED"),
+  // so use Esri's keyless Light Gray Canvas base layer instead.
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors',
+    maxZoom: 16
   }).addTo(map);
 
   map.on('focus', () => map.scrollWheelZoom.enable());

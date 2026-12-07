@@ -1,0 +1,213 @@
+{
+  "_how_to": "Optional stamp artwork per assembly, keyed by exact Assembly Name. 'file' is an image in assets/stamps/. 'logo' says whose logo it is: 'assembly' (the assembly's own) or 'convener' (the organisation that ran it, used when the assembly has no logo of its own). Delete an entry to fall back to the hexagon stamp with place and year.",
+  "Oakland Civic Assembly on Transforming Oakland’s Vacant Spaces": {
+    "file": "assets/stamps/oakland-civic-assembly-on-transforming-oakland-s-vacant-spaces.png",
+    "logo": "assembly",
+    "source": "AI mockup crop (placeholder)"
+  },
+  "2026 Community Solutions Assembly on AI": {
+    "file": "assets/stamps/2026-community-solutions-assembly-on-ai.png",
+    "logo": "assembly",
+    "source": "header logo on the assembly website"
+  },
+  "Akron Civic Assembly on Housing": {
+    "file": "assets/stamps/akron-civic-assembly-on-housing.png",
+    "logo": "assembly",
+    "source": "header logo on the assembly website"
+  },
+  "Akron Civic Assembly — Second Assembly (2027)": {
+    "file": "assets/stamps/akron-civic-assembly-second-assembly-2027.png",
+    "logo": "assembly",
+    "source": "header logo on the assembly website"
+  },
+  "BLOOM Public Assembly on AI": {
+    "file": "assets/stamps/bloom-public-assembly-on-ai.png",
+    "logo": "assembly",
+    "source": "header logo on the assembly website"
+  },
+  "Cambridge Civic Assembly on Public Safety Technologies": {
+    "file": "assets/stamps/cambridge-civic-assembly-on-public-safety-technologies.png",
+    "logo": "assembly",
+    "source": "Cambridge assembly web page"
+  },
+  "Connecticut Citizens' Assembly on Property Taxes": {
+    "file": "assets/stamps/connecticut-citizens-assembly-on-property-taxes.png",
+    "logo": "assembly",
+    "source": "header logo on the assembly website"
+  },
+  "Culver City Assembly on Public Budget Participation": {
+    "file": "assets/stamps/culver-city-assembly-on-public-budget-participation.png",
+    "logo": "assembly",
+    "source": "cover of the participants' report"
+  },
+  "Culver City Civic Assembly — Second Assembly (2027)": {
+    "file": "assets/stamps/culver-city-civic-assembly-second-assembly-2027.png",
+    "logo": "assembly",
+    "source": "cover of the 2026 participants' report"
+  },
+  "CUNY Climate Assembly Project on Waste at Hunter": {
+    "file": "assets/stamps/cuny-climate-assembly-project-on-waste-at-hunter.png",
+    "logo": "assembly",
+    "source": "cover of the final report"
+  },
+  "Los Angeles City Charter Assembly": {
+    "file": "assets/stamps/los-angeles-city-charter-assembly.png",
+    "logo": "assembly",
+    "source": "Rewrite LA website"
+  },
+  "Maine Citizens' Assembly on Education Priorities 2026": {
+    "file": "assets/stamps/maine-citizens-assembly-on-education-priorities-2026.png",
+    "logo": "assembly",
+    "source": "header logo on the assembly website"
+  },
+  "Manchester Citizens Assembly": {
+    "file": "assets/stamps/manchester-citizens-assembly.png",
+    "logo": "assembly",
+    "source": "New Hampshire Together draft recommendations"
+  },
+  "Nevada Forum Civic Assembly": {
+    "file": "assets/stamps/nevada-forum-civic-assembly.png",
+    "logo": "assembly",
+    "source": "header logo on the assembly website"
+  },
+  "Snohomish Civic Assembly on AI": {
+    "file": "assets/stamps/snohomish-civic-assembly-on-ai.png",
+    "logo": "assembly",
+    "source": "header logo on the assembly website"
+  },
+  "South Carolina Forum": {
+    "file": "assets/stamps/south-carolina-forum.png",
+    "logo": "assembly",
+    "source": "header logo on the assembly website"
+  },
+  "The New Hampshire Forum (Formerly New Hampshire Together)": {
+    "file": "assets/stamps/the-new-hampshire-forum-formerly-new-hampshire-together.png",
+    "logo": "assembly",
+    "source": "header logo on the assembly website"
+  },
+  "Unify Montrose Citizens' Assembly": {
+    "file": "assets/stamps/unify-montrose-citizens-assembly.png",
+    "logo": "assembly",
+    "source": "header logo on the assembly website"
+  },
+  "Unnamed assembly (Richmond, Virginia, 2026)": {
+    "file": "assets/stamps/unnamed-assembly-richmond-virginia-2026.png",
+    "logo": "assembly",
+    "source": "header logo on the assembly website"
+  },
+  "Utah Solutions Forum on AI": {
+    "file": "assets/stamps/utah-solutions-forum-on-ai.png",
+    "logo": "assembly",
+    "source": "header logo on the assembly website"
+  },
+  "Boulder Valley Community Assembly": {
+    "file": "assets/stamps/boulder-valley-community-assembly.png",
+    "logo": "convener",
+    "source": "header logo on the assembly website"
+  },
+  "Dayton Citizens' Assembly": {
+    "file": "assets/stamps/dayton-citizens-assembly.png",
+    "logo": "convener",
+    "source": "header logo on the assembly website"
+  },
+  "Deschutes Civic Assembly on Youth Homelessness": {
+    "file": "assets/stamps/deschutes-civic-assembly-on-youth-homelessness.png",
+    "logo": "convener",
+    "source": "header logo on the assembly website"
+  },
+  "Dodgeville Community Assembly on Housing": {
+    "file": "assets/stamps/dodgeville-community-assembly-on-housing.png",
+    "logo": "convener",
+    "source": "header logo on the assembly website"
+  },
+  "Eau Claire County Homelessness Assembly": {
+    "file": "assets/stamps/eau-claire-county-homelessness-assembly.png",
+    "logo": "convener",
+    "source": "header logo on the assembly website"
+  },
+  "Eugene Civic Assembly on Housing": {
+    "file": "assets/stamps/eugene-civic-assembly-on-housing.png",
+    "logo": "convener",
+    "source": "header logo on the assembly website"
+  },
+  "Forest County Community Assembly on Housing": {
+    "file": "assets/stamps/forest-county-community-assembly-on-housing.png",
+    "logo": "convener",
+    "source": "header logo on the assembly website"
+  },
+  "Hughes Civic Assembly": {
+    "file": "assets/stamps/hughes-civic-assembly.png",
+    "logo": "convener",
+    "source": "header logo on the assembly website"
+  },
+  "Kenosha County Community Assembly on Housing": {
+    "file": "assets/stamps/kenosha-county-community-assembly-on-housing.png",
+    "logo": "convener",
+    "source": "header logo on the assembly website"
+  },
+  "Lexington Civic Assembly": {
+    "file": "assets/stamps/lexington-civic-assembly.png",
+    "logo": "convener",
+    "source": "header logo on the assembly website"
+  },
+  "Marathon County Community Assembly": {
+    "file": "assets/stamps/marathon-county-community-assembly.png",
+    "logo": "convener",
+    "source": "header logo on the assembly website"
+  },
+  "Millcreek Citizen Assembly": {
+    "file": "assets/stamps/millcreek-citizen-assembly.png",
+    "logo": "convener",
+    "source": "header logo on the assembly website"
+  },
+  "Milwaukee Community Assembly on Housing": {
+    "file": "assets/stamps/milwaukee-community-assembly-on-housing.png",
+    "logo": "convener",
+    "source": "header logo on the assembly website"
+  },
+  "Milwaukie Citizens Jury": {
+    "file": "assets/stamps/milwaukie-citizens-jury.png",
+    "logo": "convener",
+    "source": "header logo on the assembly website"
+  },
+  "Oregon Citizen Assembly Pilot on COVID-19 Recovery": {
+    "file": "assets/stamps/oregon-citizen-assembly-pilot-on-covid-19-recovery.png",
+    "logo": "convener",
+    "source": "header logo on the assembly website"
+  },
+  "Petaluma Fairgrounds Civic Assembly": {
+    "file": "assets/stamps/petaluma-fairgrounds-civic-assembly.png",
+    "logo": "convener",
+    "source": "header logo on the assembly website"
+  },
+  "Raleigh Civic Assembly": {
+    "file": "assets/stamps/raleigh-civic-assembly.png",
+    "logo": "convener",
+    "source": "header logo on the assembly website"
+  },
+  "Red Wing Minnesota Community Assembly Project": {
+    "file": "assets/stamps/red-wing-minnesota-community-assembly-project.png",
+    "logo": "convener",
+    "source": "header logo on the assembly website"
+  },
+  "U.S. Public Assembly on High Risk AI": {
+    "file": "assets/stamps/u-s-public-assembly-on-high-risk-ai.png",
+    "logo": "convener",
+    "source": "header logo on the assembly website"
+  },
+  "United States Citizens' Jury on Antimicrobial Resistance": {
+    "file": "assets/stamps/united-states-citizens-jury-on-antimicrobial-resistance.png",
+    "logo": "convener",
+    "source": "header logo on the assembly website"
+  },
+  "Willmar Minnesota Community Assembly Project": {
+    "file": "assets/stamps/willmar-minnesota-community-assembly-project.png",
+    "logo": "convener",
+    "source": "header logo on the assembly website"
+  },
+  "Brooklyn Park Minnesota Community Assembly Project": {
+    "file": "assets/stamps/brooklyn-park-minnesota-community-assembly-project.png",
+    "logo": "convener",
+    "source": "header logo on the assembly website"
+  }
+}

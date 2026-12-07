@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Invitation &mdash; Citizens&rsquo; Assembly Directory</title>
+<link rel="icon" href="CA-info-favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="story.css">
+</head>
+<body class="honeycomb-bg story-page">
+
+<nav class="sitenav">
+  <a class="brand" href="index.html">Citizens&rsquo; Assembly Directory</a>
+  <a class="navlink" href="index.html">Map</a>
+  <a class="navlink current" href="story.html">Story</a>
+  <a class="navlink" href="about.html">About</a>
+  <a class="navlink" href="resources.html">Resources</a>
+</nav>
+
+<main>
+  <section class="scrolly" id="scrolly">
+    <div class="graphic" id="graphic">
+      <div class="stage" id="stage">
+        <div class="hex-layer" id="hexLayer" aria-hidden="true"></div>
+        <svg class="overlay-svg" id="overlaySvg" aria-hidden="true"></svg>
+        <div class="env-layer" id="envLayer" role="group" aria-label="Assemblies, one envelope each"></div>
+        <div class="overlay-html" id="overlayHtml"></div>
+        <div class="map-key" id="mapKey" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="steps">
+      <!-- 0. Opening -->
+      <div class="step step-hero" data-step="open">
+        <div class="step-card">
+          <p class="kicker">Data Visualization Essay</p>
+          <h1>Across the United States, residents receive invitations to help decide a public question through a Citizens&rsquo; Assembly.</h1>
+          <p class="scroll-hint" aria-hidden="true">Scroll &darr;</p>
+        </div>
+      </div>
+
+      <div class="step" data-step="honeycomb">
+        <div class="step-card">
+          <p>The tracker lists <b data-stat="n"></b> assemblies from <b data-stat="yearMin"></b> to <b data-stat="yearMax"></b>: <b data-stat="nLocal"></b> in <b data-stat="nStates"></b> states and <b data-stat="nNational"></b> national or multi-state.</p>
+        </div>
+      </div>
+
+      <div class="step" data-step="media0">
+        <div class="step-card">
+          <div class="media-slot" data-video="assets/video/opening.mp4">
+            <div class="placeholder"><span class="ph-hex"></span><span>Opening video</span></div>
+          </div>
+          <div class="placeholder taxonomy-slot"><span class="ph-hex"></span><span>Types of assemblies (coming soon)</span></div>
+        </div>
+      </div>
+
+      <div class="step" data-step="scatter">
+        <div class="step-card">
+          <p>Each of these is an invitation. Click one to learn more.</p>
+        </div>
+      </div>
+
+      <!-- 1. The mailbox -->
+      <div class="step" data-step="mailbox">
+        <div class="step-card">
+          <p class="kicker">1 &middot; The mailbox</p>
+          <p>Each envelope represents one assembly.</p>
+          <p class="note">Envelopes paraphrase original mandates and questions.</p>
+        </div>
+      </div>
+
+      <div class="step" data-step="examples">
+        <div class="step-card">
+          <p>The topics could be any issue. Here are some examples:</p>
+        </div>
+      </div>
+
+      <div class="step" data-step="tap">
+        <div class="step-card">
+          <p>Tap any envelope to open it.</p>
+        </div>
+      </div>
+
+      <!-- 2. Choose -->
+      <div class="step" data-step="choose">
+        <div class="step-card">
+          <p class="kicker">2 &middot; Choose your invitations</p>
+          <p>Pick two or three envelopes to follow. Their stamps stay with you to the end.</p>
+          <div class="pill-row" id="presetButtons"></div>
+          <div class="picked" id="picked" aria-live="polite"></div>
+          <p class="note">Tap envelopes on the table to add or swap. We started you with three.</p>
+        </div>
+      </div>
+
+      <!-- 3. The mailbox -->
+      <div class="step" data-step="mail-open">
+        <div class="step-card">
+          <p class="kicker">3 &middot; The mailbox: who gets invited?</p>
+          <p><b data-fill="mailLeadName"></b> mailed <b data-fill="mailLeadSent"></b> invitations.</p>
+          <p>Across the <b data-fill="sentN"></b> assemblies that record it, mailings ranged from <b data-fill="sentMin"></b> to <b data-fill="sentMax"></b> invitations.</p>
+          <p class="note" data-fill="mailLeadNote"></p>
+        </div>
+      </div>
+
+      <div class="step" data-step="mail-guess">
+        <div class="step-card">
+          <p>Guess first: how many letters did <b data-fill="perSeatName"></b> mail for each seat it filled?</p>
+          <label class="guess">
+            <input type="range" id="perSeatGuess" min="0" max="100" value="50" aria-label="Your guess: letters per seat">
+            <output id="perSeatGuessOut"></output>
+          </label>
+          <button type="button" class="pill-btn solid" id="perSeatReveal">Reveal</button>
+          <p id="perSeatAnswer" hidden>About <b data-fill="perSeatValue"></b> letters per seat.</p>
+          <p class="note" data-fill="perSeatNote"></p>
+        </div>
+      </div>
+
+      <div class="step" data-step="mail-scale">
+        <div class="step-card">
+          <p>Across the <b data-fill="perSeatN"></b> assemblies that record both, it took from <b data-fill="perSeatMin"></b> to <b data-fill="perSeatMax"></b> letters to fill a seat.</p>
+          <div class="pill-row" id="mailMetric" role="group" aria-label="Sort assemblies by">
+            <button type="button" class="pill-btn" data-metric="perSeat" aria-pressed="true">Letters per seat</button>
+            <button type="button" class="pill-btn" data-metric="sent" aria-pressed="false">Letters sent</button>
+            <button type="button" class="pill-btn" data-metric="reply" aria-pressed="false">Share who said yes</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="step" data-step="mail-funnel">
+        <div class="step-card">
+          <p>Most letters go unanswered: the median yes rate is <b data-fill="replyMedian"></b> (<b data-fill="replyN"></b> assemblies report it).</p>
+        </div>
+      </div>
+
+      <div class="step" data-step="mail-lottery">
+        <div class="step-card">
+          <p>A lottery then draws <b data-fill="lotterySeats"></b> seats from the <b data-fill="lotteryPool"></b> people in <b data-fill="lotteryName"></b> who said yes.</p>
+          <button type="button" class="pill-btn solid" id="lotteryAgain">Draw again</button>
+          <p class="note" data-fill="lotteryNote"></p>
+        </div>
+      </div>
+
+      <!-- 4. The seat -->
+      <div class="step" data-step="seat-open">
+        <div class="step-card">
+          <p class="kicker">4 &middot; The seat: who participates?</p>
+          <p><b data-fill="seatLeadName"></b> seated <b data-fill="seatLeadCount"></b> residents. Outlined seats were planned but not filled.</p>
+          <p class="note" data-fill="seatLeadNote"></p>
+        </div>
+      </div>
+
+      <div class="step" data-step="seat-compare">
+        <div class="step-card">
+          <p>Your picks, side by side. One hexagon is one seat.</p>
+        </div>
+      </div>
+
+      <div class="step" data-step="seat-all">
+        <div class="step-card">
+          <p>Rooms range from <b data-fill="seatMin"></b> to <b data-fill="seatMax"></b> people. <b data-fill="seatMissing"></b> assemblies don&rsquo;t record a final count.</p>
+        </div>
+      </div>
+
+      <div class="step" data-step="pay-guess">
+        <div class="step-card">
+          <p>Guess first: what did a seat at <b data-fill="payLeadName"></b> pay?</p>
+          <label class="guess">
+            <input type="range" id="payGuess" min="0" max="2000" step="25" value="500" aria-label="Your guess: pay per seat in dollars">
+            <output id="payGuessOut"></output>
+          </label>
+          <button type="button" class="pill-btn solid" id="payReveal">Reveal</button>
+          <p id="payAnswer" hidden>It paid <b data-fill="payLeadValue"></b>.</p>
+          <p class="note" data-fill="payLeadNote"></p>
+        </div>
+      </div>
+
+      <div class="step" data-step="pay-scale">
+        <div class="step-card">
+          <p>Pay runs from <b data-fill="payMin"></b> to <b data-fill="payMax"></b>.</p>
+          <p class="note">Hourly rates count only where total hours are known (<b data-fill="payDerived"></b> converted, <b data-fill="payHourlyOnly"></b> left out).</p>
+        </div>
+      </div>
+
+      <div class="step" data-step="seat-method">
+        <div class="step-card">
+          <p>Here are some examples of public events around selecting assembly participants through civic lottery.</p>
+          <div class="placeholder lottery-events-slot"><span class="ph-hex"></span><span>Public lottery events (coming soon)</span></div>
+          <p class="note"><b>Civic lottery:</b> invitations go to randomly chosen households. From the people who say yes, a second random draw picks a group that reflects the community, for example by age, gender, race and neighborhood.</p>
+        </div>
+      </div>
+
+
+      <!-- 5. The calendar -->
+      <div class="step" data-step="cal-open">
+        <div class="step-card">
+          <p class="kicker">5 &middot; The calendar: what does it ask of people?</p>
+          <p><b data-fill="calLeadName"></b> met on <b data-fill="calLeadDays"></b> days, <span data-fill="calLeadHours"></span>.</p>
+          <p class="note" data-fill="calLeadNote"></p>
+        </div>
+      </div>
+
+      <div class="step" data-step="cal-all">
+        <div class="step-card">
+          <p>From <b data-fill="daysMin"></b> to <b data-fill="daysMax"></b> meeting days, and <b data-fill="hoursMin"></b> to <b data-fill="hoursMax"></b> hours.</p>
+          <div class="pill-row" id="calMetric" role="group" aria-label="Measure by">
+            <button type="button" class="pill-btn" data-metric="days" aria-pressed="true">Days</button>
+            <button type="button" class="pill-btn" data-metric="hours" aria-pressed="false">Hours</button>
+            <button type="button" class="pill-btn" data-metric="weeks" aria-pressed="false">Weeks start to end</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="step" data-step="cal-format">
+        <div class="step-card">
+          <p><b data-fill="fmtIn"></b> met in person, <b data-fill="fmtHybrid"></b> hybrid and <b data-fill="fmtOnline"></b> online.</p>
+        </div>
+      </div>
+
+      <!-- 6. The table -->
+      <div class="step" data-step="dec-threshold">
+        <div class="step-card">
+          <p class="kicker">6 &middot; The table: how do people decide?</p>
+          <p>To pass, a recommendation needed between <b data-fill="thrMin"></b> and <b data-fill="thrMax"></b> support. Only <b data-fill="thrN"></b> assemblies record a threshold.</p>
+        </div>
+      </div>
+
+      <div class="step" data-step="dec-gaps">
+        <div class="step-card">
+          <p>On average, only <b data-fill="procPct"></b> of the process fields are filled in.</p>
+          <p class="note">What to collect next:</p>
+          <ul class="collect" id="collectList"></ul>
+        </div>
+      </div>
+
+      <!-- 7. The report -->
+      <div class="step" data-step="rep-sprawl">
+        <div class="step-card">
+          <p class="kicker">7 &middot; The report: what did the citizens come up with?</p>
+          <p><b data-fill="repN"></b> assemblies have a final report on file. Tap one to read it.</p>
+          <p class="note">Covers show each report&rsquo;s first page; plain covers are placeholders where we don&rsquo;t have the file yet.</p>
+        </div>
+      </div>
+
+      <div class="step" data-step="rep-recs">
+        <div class="step-card">
+          <p>Reports range from <b data-fill="recMin"></b> to <b data-fill="recMax"></b> recommendations, where the count is recorded (<b data-fill="recN"></b> assemblies).</p>
+        </div>
+      </div>
+
+      <div class="step" data-step="rep-minority">
+        <div class="step-card">
+          <p><b data-fill="minorityYes"></b> assemblies record a minority report; <b data-fill="votesN"></b> publish final vote results.</p>
+        </div>
+      </div>
+
+      <!-- 8. Media -->
+      <div class="step" data-step="media">
+        <div class="step-card">
+          <p class="kicker">8 &middot; In the news</p>
+          <p>What is the media saying about specific assemblies?</p>
+          <p class="note">This is non-exhaustive.</p>
+        </div>
+      </div>
+
+      <!-- 9. The reply (placeholder) -->
+      <div class="step" data-step="impact">
+        <div class="step-card">
+          <p class="kicker">9 &middot; The reply: what comes back?</p>
+          <p><b data-fill="replyOnRecord"></b> assemblies have a documented government response. The other piles show why a reply is missing.</p>
+          <ul class="collect" id="replyTallies"></ul>
+          <div class="placeholder barometer-slot"><span class="ph-hex"></span><span>Impact barometer (coming soon)</span></div>
+        </div>
+      </div>
+
+      <!-- 10. Ending -->
+      <div class="step" data-step="end">
+        <div class="step-card">
+          <p class="kicker">Back to the table</p>
+          <p>Every invitation leaves a trail. Here is how many assemblies <span data-fill="trailVerb"></span> each stage.</p>
+          <div class="pill-row" id="trailMode" role="group" aria-label="Show">
+            <button type="button" class="pill-btn" data-mode="promised" aria-pressed="false">What was promised</button>
+            <button type="button" class="pill-btn" data-mode="documented" aria-pressed="true">What was documented</button>
+            <button type="button" class="pill-btn" data-mode="unknown" aria-pressed="false">What remains unknown</button>
+          </div>
+          <ul class="trail-counts" id="trailCounts"></ul>
+          <p class="note">Dots on each envelope, left to right: participation, deliberation, recommendations, response, documented action. &ldquo;Promised&rdquo; means the tracker records a plan: a target size, scheduled dates, a mandate or a government sponsor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="credits">
+    <h2>Credits</h2>
+    <p>Created by Tina Zeng.</p>
+    <p>Dataset: <a href="https://docs.google.com/spreadsheets/d/1yIhPLmMmD_bRQE3Sl5daMjdFC8zWnlrfMYLYI7q8KMQ/edit?usp=sharing" target="_blank" rel="noopener">US Citizens&rsquo; Assemblies tracker</a>. Every number on this page is calculated from it when the page loads.</p>
+    <p class="note">Envelopes, seats, letters and reports are illustrations built from tracker fields, not reproductions of real documents, except the report covers and letters marked as real. Short questions are editorial paraphrases.</p>
+  </section>
+</main>
+
+<dialog class="env-dialog" id="envDialog" aria-labelledby="envDialogTitle">
+  <button class="dialog-close" id="envDialogClose" aria-label="Close">&times;</button>
+  <div id="envDialogBody"></div>
+</dialog>
+
+<p class="load-error" id="loadError" hidden>The story's data could not load. Open this page through a web server (for example, the live site) rather than as a local file.</p>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
+<script type="module" src="story/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "default": [
+    "Connecticut Citizens' Assembly on Property Taxes",
+    "Akron Civic Assembly on Housing",
+    "Culver City Assembly on Public Budget Participation"
+  ],
+  "presets": [
+    {
+      "label": "Same issue, different places",
+      "keys": [
+        "Akron Civic Assembly on Housing",
+        "Dodgeville Community Assembly on Housing",
+        "Kenosha County Community Assembly on Housing"
+      ]
+    },
+    {
+      "label": "Same organizer, different questions",
+      "keys": [
+        "Hughes Civic Assembly",
+        "Petaluma Fairgrounds Civic Assembly",
+        "Deschutes Civic Assembly on Youth Homelessness"
+      ]
+    },
+    {
+      "label": "Different ties to government",
+      "keys": [
+        "Culver City Assembly on Public Budget Participation",
+        "Connecticut Citizens' Assembly on Property Taxes",
+        "Lexington Civic Assembly"
+      ]
+    }
+  ]
+}

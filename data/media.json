@@ -1,0 +1,53 @@
+{
+  "_how_to": "Press clippings for chapter 8, keyed to the exact Assembly Name. 'image' is a screenshot in assets/press/. Add 'url' to make the clipping a link. Tracker links (Media Coverage Links) that are not listed here still appear as plain placeholder tiles.",
+  "clippings": [
+    {
+      "assembly": "Akron Civic Assembly on Housing",
+      "image": "assets/press/news5-akron.jpg",
+      "outlet": "News 5 Cleveland",
+      "headline": "Akron mayor accepts all 9 housing recommendations from city's Civic Assembly",
+      "date": "2026-11-13",
+      "url": "https://www.news5cleveland.com/news/local-news/akron-mayor-accepts-all-9-housing-recommendations-from-citys-civic-assembly"
+    },
+    {
+      "assembly": "Akron Civic Assembly on Housing",
+      "image": "assets/press/signal-akron.jpg",
+      "outlet": "Signal Akron",
+      "headline": "Akron Mayor Shammas Malik outlines progress on housing-related recommendations from civic assembly",
+      "date": "2026-11-13",
+      "url": "https://signalakron.org/akron-mayor-shammas-malik-outlines-progress-on-housing-recommendations/"
+    },
+    {
+      "assembly": "Los Angeles City Charter Assembly",
+      "image": "assets/press/citywatch-la.jpg",
+      "outlet": "CityWatch",
+      "headline": "Voice Deferred: What Happened to LA's Civic Assembly Recommendations",
+      "date": "2026-11-16",
+      "url": null
+    },
+    {
+      "assembly": "Lexington Civic Assembly",
+      "image": "assets/press/lex18-lexington.jpg",
+      "outlet": "LEX18",
+      "headline": "Lexington voters approve three charter amendments reshaping council pay, accountability and review",
+      "date": "2026-11-04",
+      "url": null
+    },
+    {
+      "assembly": "Deschutes Civic Assembly on Youth Homelessness",
+      "image": "assets/press/ktvz-deschutes.jpg",
+      "outlet": "KTVZ",
+      "headline": "Deschutes County commissioners support recommendations by Civic Assembly on Youth Homelessness",
+      "date": "2025-04-08",
+      "url": null
+    },
+    {
+      "assembly": "Oakland Civic Assembly on Transforming Oakland’s Vacant Spaces",
+      "image": "assets/press/oakland-mayor-lee.jpg",
+      "outlet": null,
+      "headline": "Oakland Mayor Lee Says She Will Try to Fund Civic Assembly’s Vacant-Lot Ideas",
+      "date": "2026-09-13",
+      "url": null
+    }
+  ]
+}
