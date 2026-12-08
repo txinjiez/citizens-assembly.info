@@ -5,6 +5,7 @@ import { createUnits } from './units.js';
 import { createOverlay } from './overlay.js';
 import { initDialog, openDialog } from './dialog.js';
 import { state, onSelection, toggle, focus, shortName } from './state.js';
+import * as what from './ch0-what.js';
 import * as ch1 from './ch1-table.js';
 import * as ch2 from './ch2-choose.js';
 import * as ch3 from './ch3-mailbox.js';
@@ -13,15 +14,16 @@ import * as ch5 from './ch5-calendar.js';
 import * as ch6 from './ch6-decision.js';
 import * as ch7 from './ch7-report.js';
 import * as ch8 from './ch8-media.js';
+import * as research from './research.js';
 import * as ch9 from './ch9-impact.js';
-import * as ch10 from './ch10-ending.js';
 
-const CHAPTERS = [ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch9, ch10];
+const CHAPTERS = [what, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, research, ch9];
+const WIDE = Object.assign({}, ...CHAPTERS.map(c => c.wideSteps || {}));
 const STEPS = Object.assign({}, ...CHAPTERS.map(c => c.steps));
-const HEX_STEPS = { open: 'field', honeycomb: 'map', media0: 'map' };
+const HEX_STEPS = { open: 'field', honeycomb: 'map', end: 'end' };
 
 const stage = document.getElementById('stage');
-let hexes, units, overlay, currentStep = null, lastWasHex = true;
+let hexes, units, overlay, currentStep = null, lastWasHex = true, endTimers = [];
 
 function fillStats(data) {
   const years = data.map(d => d.year).filter(Boolean);
@@ -43,7 +45,32 @@ function render(step, instant = false) {
   const o = overlay.begin(W, H);
   units.setTrail(null);
 
-  if (HEX_STEPS[step]) {
+  endTimers.forEach(clearTimeout);
+  endTimers = [];
+  const envLayer = document.getElementById('envLayer');
+  if (HEX_STEPS[step] === 'end') {
+    // The ending: every letter flies to a spot in the US honeycomb, turns into that
+    // hexagon, and the rest of the honeycomb grows out from the letters.
+    const { slots, grow } = hexes.ending(W, H, units.units);
+    const quick = instant || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    envLayer.inert = true;
+    const asHex = new Map();
+    slots.forEach((s, slug) => asHex.set(slug, { ...s, form: 'hexcell', morph: true }));
+    if (quick) {
+      units.apply(asHex, { picks: false });
+      grow(0);
+      envLayer.classList.add('hidden');
+    } else {
+      envLayer.classList.remove('hidden');
+      const asLetter = new Map();
+      slots.forEach((s, slug) => asLetter.set(slug, { x: s.x, y: s.y, w: s.w * 2.2, form: 'envelope', morph: true }));
+      units.apply(asLetter, { stagger: true, picks: false });
+      endTimers.push(setTimeout(() => units.apply(asHex, { picks: false }), 1500));
+      endTimers.push(setTimeout(() => grow(150), 2100));
+      endTimers.push(setTimeout(() => envLayer.classList.add('hidden'), 4600));
+    }
+    lastWasHex = true;
+  } else if (HEX_STEPS[step]) {
     HEX_STEPS[step] === 'field' ? hexes.field(W, H) : hexes.map(W, H);
     const centers = hexes.centers(W, H);
     const spec = new Map();
@@ -71,6 +98,7 @@ function render(step, instant = false) {
     lastWasHex = false;
   }
   stage.dataset.step = step;
+  document.body.classList.toggle('wide-step', !!WIDE[step]);
 
   if (instant) {
     stage.offsetHeight;
@@ -113,7 +141,7 @@ function setupFocusPickers(data) {
     const fillOptions = () => {
       const lead = focus(step, has, { ignoreChoice: true }).d;
       sel.innerHTML = `<option value="">${lead ? 'Default: ' + shortName(lead) : 'Default'}</option>` +
-        pool.map(d => `<option value="${d.key.replace(/"/g, '&quot;')}">${shortName(d)} · ${(d.name || d.key).slice(0, 48)}</option>`).join('');
+        pool.map(d => `<option value="${d.key.replace(/"/g, '&quot;')}">${shortName(d)}: ${(d.name || d.key).slice(0, 48)}</option>`).join('');
       sel.value = state.focus[step] || '';
     };
     fillOptions();

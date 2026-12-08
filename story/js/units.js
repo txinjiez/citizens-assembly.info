@@ -1,6 +1,6 @@
 // One element per assembly that keeps its identity while changing form:
 // envelope -> chip (seat/marker) -> strip (calendar) -> booklet (report) -> letter (reply).
-import { rng, esc, place } from './util.js';
+import { rng, esc, place, postal } from './util.js';
 import { stampOf, shortName } from './state.js';
 
 export const ASPECT = 1.6;
@@ -22,15 +22,14 @@ export function createUnits(layer, data, onTap) {
     el.dataset.slug = d.slug;
     el.dataset.form = 'envelope';
     const q = d.question || d.topic;
-    el.setAttribute('aria-label', `${d.name || d.key}, ${place(d)}${d.year ? ', ' + d.year : ''}.${d.letter ? ' Includes the real invitation letter.' : ''} Open details.`);
+    el.setAttribute('aria-label', `${d.name || d.key}, ${place(d)}${d.year ? ', ' + d.year : ''}.${d.letter ? ' Includes the official invitation letter.' : ''} Open details.`);
     if (d.letter) el.classList.add('has-letter');
     el.innerHTML = `
-      <span class="env-place">${esc(place(d))}</span>
+      <span class="env-place${postal(d).length > 40 ? ' xlong' : postal(d).length > 24 ? ' long' : ''}" title="${esc(place(d))}">${esc(postal(d))}</span>
       <span class="env-post">${d.year ?? '?'}</span>
       <span class="env-stamp${d.stamp ? ' has-art' : ''}">${d.stamp
         ? `<img src="${esc(d.stamp)}" alt="" onerror="this.parentNode.classList.remove('has-art');this.outerHTML='<i class=&quot;st-hex&quot;></i>'">`
         : `<i class="st-hex"></i><span class="st-text">★ ★ ★<br>${esc(shortName(d).replace(/ ’\d*$/, '').toUpperCase())} ${d.year ?? ''}</span>`}</span>
-      ${d.letter ? '<span class="env-real">Real letter</span>' : ''}
       <span class="env-q${q ? '' : ' missing'}">${q ? esc(q) : 'Question not recorded'}</span>
       <span class="env-name">${esc(d.name || d.key)}</span>
       <span class="env-book"><span class="bk-band"></span><span class="bk-title">${esc(shortName(d))}</span><span class="bk-sub">Final report</span></span>
@@ -51,7 +50,7 @@ export function createUnits(layer, data, onTap) {
     img.src = `assets/reports/${u.d.slug}.png`;
   }
 
-  // spec: Map(slug -> { x, y, w, h?, rot?, form?, dim?, raised?, cell? })
+  // spec: Map(slug -> { x, y, w, h?, rot?, form?, dim?, raised?, cell?, color?, morph? })
   function apply(spec, { stagger = false, picks = true } = {}) {
     let i = 0;
     for (const u of units) {
@@ -66,9 +65,9 @@ export function createUnits(layer, data, onTap) {
         el.setAttribute('aria-hidden', 'true');
         continue;
       }
-      el.tabIndex = 0;
-      el.removeAttribute('aria-hidden');
       const form = s.form || 'envelope';
+      el.tabIndex = form === 'hidden' ? -1 : 0;
+      if (form === 'hidden') el.setAttribute('aria-hidden', 'true'); else el.removeAttribute('aria-hidden');
       const w = s.w, h = s.h ?? (form === 'envelope' ? w / ASPECT : w);
       el.dataset.form = form;
       el.dataset.size = form === 'envelope' ? sizeClass(w) : '';
@@ -77,6 +76,8 @@ export function createUnits(layer, data, onTap) {
       if (s.cell) el.style.setProperty('--cell', `${s.cell}px`);
       if (s.format) el.dataset.format = s.format; else delete el.dataset.format;
       if (s.icon) el.dataset.icon = s.icon; else delete el.dataset.icon;
+      el.classList.toggle('morph', !!s.morph);
+      if (s.color) el.style.setProperty('--cell-c', s.color); else el.style.removeProperty('--cell-c');
       if (form === 'booklet') loadCover(u);
       el.style.width = `${w}px`;
       el.style.height = `${h}px`;
@@ -131,7 +132,7 @@ export function tableLayout(units, W, H, { form = 'envelope', aspect = ASPECT, t
 }
 
 // A neat grid of small chips inside a box; returns the chip size used.
-export function gridIn(units, box, spec, { form = 'chip', maxSize = 22, gap = 0.18, aspect = null } = {}) {
+export function gridIn(units, box, spec, { form = 'chip', icon = null, maxSize = 22, gap = 0.18, aspect = null } = {}) {
   const n = units.length;
   if (!n) return 0;
   let best = 0, bestCols = 1;
@@ -150,7 +151,7 @@ export function gridIn(units, box, spec, { form = 'chip', maxSize = 22, gap = 0.
     const c = i % cols, r = Math.floor(i / cols);
     const w = aspect ? size * (1 - gap) : size * (1 - gap) * 0.9;
     const h = aspect ? w / aspect : size * (1 - gap);
-    spec.set(u.d.slug, { x: ox + (c + 0.5) * size, y: oy + (r + 0.5) * cellH, w, h, form });
+    spec.set(u.d.slug, { x: ox + (c + 0.5) * size, y: oy + (r + 0.5) * cellH, w, h, form, ...(icon ? { icon } : {}) });
   });
   return size;
 }

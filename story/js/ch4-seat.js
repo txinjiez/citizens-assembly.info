@@ -179,7 +179,7 @@ export const steps = {
   'pay-scale': ctx => {
     const res = scaleChart(ctx.o, ctx.units, ctx.W, ctx.H, {
       value: payTotal, tickFmt: fmt.usd, axisLabel: 'Total paid per participant',
-      pileLabel: 'pay not recorded', guess: state.guesses.pay ?? null
+      pileLabel: 'pay not recorded', guess: state.guesses.pay ?? null, mark: 'dollar'
     });
     ctx.apply(res.spec);
   },

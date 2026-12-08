@@ -21,6 +21,12 @@ export function esc(s) {
     .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
+// Envelope address line: city plus postal abbreviation ("Manchester, NH"); state-only rows keep the full name.
+export function postal(d) {
+  if (d.city && d.stateAbbr) return `${d.city}, ${d.stateAbbr}`;
+  return place(d);
+}
+
 export function place(d) {
   const parts = [d.city, d.state === 'USA' ? null : d.state].filter(Boolean);
   if (parts.length) return parts.join(', ');

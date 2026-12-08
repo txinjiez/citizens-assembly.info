@@ -23,7 +23,6 @@ const BINS = [
   { min: 3, max: 5, color: '#0cb8ae', label: '3–5', dark: true },
   { min: 6, max: Infinity, color: '#03547b', label: '6+', dark: true }
 ];
-const KEY_H = 40; // space reserved under the map for its key
 
 // Spread the four logo colours evenly over the honeycomb: equal counts overall,
 // and each cell avoids the colours its neighbours already have.
@@ -74,19 +73,29 @@ export function createHexes(layer, keyEl, data) {
     const el = document.createElement('div');
     el.className = 'hex state-hex';
     const n = counts[abbr] || 0;
-    el.innerHTML = `<span class="abbr">${abbr === 'US' ? 'US-wide' : abbr}</span>` + (n ? `<span class="cnt">${n}</span>` : '');
+    // Only the state's letters sit on the hex; counts live in the key, so labels never collide.
+    el.innerHTML = `<span class="abbr">${abbr}</span>`;
     layer.appendChild(el);
     return { abbr, n, el };
   });
   let phase = 'none';
 
-  keyEl.innerHTML = '<span>Assemblies per state</span>' +
-    BINS.map(b => `<span class="row"><span class="sw" style="background:${b.color}"></span>${b.label}</span>`).join('');
+  // Key: each colour, then the states in it with their counts. "US" holds national and multi-state assemblies.
+  const inBin = b => items.filter(it => it.n >= b.min && it.n <= b.max && it.n > 0)
+    .sort((x, y) => y.n - x.n || x.abbr.localeCompare(y.abbr));
+  keyEl.innerHTML = '<span class="key-h">Assemblies per state</span>' +
+    BINS.slice().reverse().map(b => {
+      const list = b.min === 0 ? '' : inBin(b).map(it => `${it.abbr}&nbsp;${it.n}`).join(', ');
+      return `<span class="row"><span class="sw" style="background:${b.color}"></span><span class="lbl">${b.label}</span>` +
+        (list ? `<span class="sts">${list}</span>` : '') + '</span>';
+    }).join('') +
+    (counts.US ? '<span class="key-note">US = national or multi-state</span>' : '');
 
   let mapLayout = null;
 
   function computeMap(W, H) {
-    const usableH = H - KEY_H;
+    // Keep the map clear of its key, which sits in the bottom corner.
+    const usableH = H - (keyEl.offsetHeight || 40) - 16;
     const w = Math.min((W * 0.96) / 12.5, (usableH * 0.94) / (1.1547 * 6.25));
     const h = w * 1.1547;
     const totalW = 12.5 * w, totalH = h * 6.25;
@@ -141,16 +150,26 @@ export function createHexes(layer, keyEl, data) {
     });
   }
 
-  function assemble(L) {
+  function assemble(L, wait = 0) {
     const quick = reduceMotion();
     cells.forEach(c => {
       const p = L.at(c);
       // Sweep west to east, with a little jitter.
-      c.el.style.transitionDelay = quick ? '' : `${Math.round(c.x * 900 + c.jit * 500)}ms`;
+      c.el.style.transitionDelay = quick ? '' : `${Math.round(wait + c.x * 900 + c.jit * 500)}ms`;
       place(c, p.x, p.y, L.cw * 0.94, L.cw * 1.1547 * 0.94);
       c.el.style.opacity = 1;
     });
-    if (!quick) setTimeout(() => cells.forEach(c => { c.el.style.transitionDelay = ''; }), 2600);
+    if (!quick) setTimeout(() => cells.forEach(c => { c.el.style.transitionDelay = ''; }), 2600 + wait);
+  }
+
+  function scatter(W, H, L) {
+    layer.classList.add('no-anim');
+    cells.forEach(c => {
+      const s = L.cw * c.ss;
+      place(c, c.sx * W, c.sy * H, s * 0.94, s * 1.1547 * 0.94);
+      c.el.style.opacity = 0.75;
+    });
+    layer.offsetHeight;
   }
 
   return {
@@ -161,14 +180,8 @@ export function createHexes(layer, keyEl, data) {
       const L = logoLayout(W, H);
       hideStates(W, H, L);
       if (phase === 'none' && !reduceMotion()) {
-        layer.classList.add('no-anim');
-        cells.forEach(c => {
-          const s = L.cw * c.ss;
-          place(c, c.sx * W, c.sy * H, s * 0.94, s * 1.1547 * 0.94);
-          c.el.style.opacity = 0.75;
-        });
-        layer.offsetHeight;
-        setTimeout(() => { layer.classList.remove('no-anim'); assemble(L); }, 450);
+        scatter(W, H, L);
+        setTimeout(() => { layer.classList.remove('no-anim'); if (phase === 'logo') assemble(L); }, 450);
       } else {
         assemble(L);
       }
@@ -199,6 +212,53 @@ export function createHexes(layer, keyEl, data) {
         it.el.classList.toggle('dark', !!bin.dark);
       });
       phase = 'map';
+    },
+    // The ending: each envelope takes the free logo cell nearest its state's tile and
+    // becomes that hexagon; the rest of the honeycomb then grows outward from the letters.
+    // Returns slug -> { x, y, w, h, color }. Call grow(wait) to start the honeycomb.
+    ending(W, H, units) {
+      layer.className = 'hex-layer is-field';
+      keyEl.classList.remove('show');
+      const L = logoLayout(W, H);
+      layer.classList.add('no-anim');
+      hideStates(W, H, L);
+      cells.forEach(c => {
+        const p = L.at(c);
+        place(c, p.x, p.y, L.cw * 0.94, L.cw * 1.1547 * 0.94);
+        c.el.style.transitionDelay = '';
+        c.el.style.opacity = 0;
+      });
+      layer.offsetHeight;
+      layer.classList.remove('no-anim');
+      phase = 'end';
+      const m = computeMap(W, H);
+      const taken = new Map();
+      const out = new Map();
+      units.forEach(u => {
+        const p = m.pos[u.d.stateAbbr || 'US'];
+        let best = null, bd = Infinity;
+        cells.forEach((c, i) => {
+          if (taken.has(i)) return;
+          const q = L.at(c);
+          const d = (q.x - p.x) ** 2 + (q.y - p.y) ** 2;
+          if (d < bd) { bd = d; best = i; }
+        });
+        const q = L.at(cells[best]);
+        taken.set(best, q);
+        out.set(u.d.slug, { x: q.x, y: q.y, w: L.cw * 0.94, h: L.cw * 1.1547 * 0.94, color: LOGO_COLORS[colors[best]] });
+      });
+      const seeds = [...taken.values()];
+      const grow = (wait = 0) => {
+        const quick = reduceMotion() || !wait;
+        cells.forEach(c => {
+          const p = L.at(c);
+          // Ripple: a cell appears later the farther it is from the nearest letter.
+          const dist = Math.min(...seeds.map(q => Math.hypot(q.x - p.x, q.y - p.y))) / L.cw;
+          c.el.style.transitionDelay = quick ? '' : `${Math.round(wait + dist * 70 + c.jit * 120)}ms`;
+          c.el.style.opacity = 1;
+        });
+      };
+      return { slots: out, grow };
     },
     gone() {
       layer.className = 'hex-layer is-gone';

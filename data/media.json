@@ -1,5 +1,5 @@
 {
-  "_how_to": "Press clippings for chapter 8, keyed to the exact Assembly Name. 'image' is a screenshot in assets/press/. Add 'url' to make the clipping a link. Tracker links (Media Coverage Links) that are not listed here still appear as plain placeholder tiles.",
+  "_how_to": "Press clippings for chapter 8, keyed to the exact Assembly Name. 'image' is a screenshot in assets/press/; 'url' makes the screenshot link to the article. Only clippings with a screenshot are shown.",
   "clippings": [
     {
       "assembly": "Akron Civic Assembly on Housing",
@@ -23,7 +23,7 @@
       "outlet": "CityWatch",
       "headline": "Voice Deferred: What Happened to LA's Civic Assembly Recommendations",
       "date": "2026-11-16",
-      "url": null
+      "url": "https://www.citywatchla.com/los-angeles/33783-voice-deferred-what-happened-to-las-civic-assembly-recommendations-2"
     },
     {
       "assembly": "Lexington Civic Assembly",
@@ -31,7 +31,7 @@
       "outlet": "LEX18",
       "headline": "Lexington voters approve three charter amendments reshaping council pay, accountability and review",
       "date": "2026-11-04",
-      "url": null
+      "url": "https://www.lex18.com/news/covering-kentucky/lexington-voters-approve-three-charter-amendments-reshaping-council-pay-accountability-and-review"
     },
     {
       "assembly": "Deschutes Civic Assembly on Youth Homelessness",
@@ -39,15 +39,15 @@
       "outlet": "KTVZ",
       "headline": "Deschutes County commissioners support recommendations by Civic Assembly on Youth Homelessness",
       "date": "2025-04-08",
-      "url": null
+      "url": "https://ktvz.com/news/deschutes-county/2025/04/08/deschutes-county-commissioners-support-recommendations-by-civic-assembly-on-youth-homelessness/"
     },
     {
       "assembly": "Oakland Civic Assembly on Transforming Oakland’s Vacant Spaces",
       "image": "assets/press/oakland-mayor-lee.jpg",
-      "outlet": null,
+      "outlet": "KQED",
       "headline": "Oakland Mayor Lee Says She Will Try to Fund Civic Assembly’s Vacant-Lot Ideas",
       "date": "2026-09-13",
-      "url": null
+      "url": "https://www.kqed.org/news/12099311/oakland-mayor-lee-says-she-will-try-to-fund-civic-assemblys-vacant-lot-ideas"
     }
   ]
 }

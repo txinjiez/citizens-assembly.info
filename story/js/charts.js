@@ -22,7 +22,9 @@ function niceLogTicks(lo, hi) {
 export function scaleChart(o, units, W, H, opts) {
   const d3 = window.d3;
   const { value, log = false, tickFmt = String, axisLabel = '', guess = null,
-    pileLabel = 'not recorded', domain = null, labelFmt = tickFmt, top = 0 } = opts;
+    pileLabel = 'not recorded', domain = null, labelFmt = tickFmt, top = 0, mark = 'chip' } = opts;
+  const mail = mark === 'mail'; // small envelopes instead of hexagons
+  const dollar = mark === 'dollar'; // dollar signs instead of hexagons
   const spec = new Map();
   const mobile = W < 520;
   const pileW = clamp(W * 0.2, 70, 130);
@@ -38,6 +40,7 @@ export function scaleChart(o, units, W, H, opts) {
   if (!log) x.nice();
   const r = clamp(W / 64, 6, 12);
   const dd = r * 2.05;
+  const ddx = mail ? r * 2.6 : dd, ddy = mail ? r * 1.85 : dd;
   const axisY = H - m.b;
   const base = (m.t + axisY) / 2 + r;
   const placed = [];
@@ -45,11 +48,13 @@ export function scaleChart(o, units, W, H, opts) {
     const px = x(value(u.d));
     let py = base;
     for (let k = 0; k < 80; k++) {
-      py = base + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * dd;
-      if (!placed.some(p => Math.abs(p.x - px) < dd && Math.abs(p.y - py) < dd * 0.98)) break;
+      py = base + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * ddy;
+      if (!placed.some(p => Math.abs(p.x - px) < ddx && Math.abs(p.y - py) < ddy * 0.98)) break;
     }
     placed.push({ x: px, y: py });
-    spec.set(u.d.slug, { x: px, y: py, w: r * 1.75, h: r * 2, form: 'chip' });
+    spec.set(u.d.slug, mail ? { x: px, y: py, w: r * 2.4, h: r * 1.6, form: 'mail' }
+      : dollar ? { x: px, y: py, w: r * 1.7, h: r * 2.05, form: 'icon', icon: 'dollar' }
+      : { x: px, y: py, w: r * 1.75, h: r * 2, form: 'chip' });
   });
 
   // Axis
@@ -68,7 +73,8 @@ export function scaleChart(o, units, W, H, opts) {
   o.g.append('rect').attr('class', 'pile-box').attr('x', box.x - 6).attr('y', box.y - 6)
     .attr('width', box.w + 12).attr('height', box.h + 12).attr('rx', 12);
   tag(o, box.x + box.w / 2, box.y - 10, `<b>? ${miss.length}</b> ${esc(pileLabel)}`, { cls: 'pile-tag' });
-  gridIn(miss, box, spec, { maxSize: r * 2.2 });
+  gridIn(miss, box, spec, mail ? { form: 'mail', maxSize: r * 2.7, aspect: 1.5 }
+    : dollar ? { form: 'icon', icon: 'dollar', maxSize: r * 2.4, aspect: 0.83 } : { maxSize: r * 2.2 });
 
   // Guess
   if (guess != null) {
@@ -85,7 +91,7 @@ export function scaleChart(o, units, W, H, opts) {
       const s = spec.get(u.d.slug);
       const v = value(u.d);
       let y = s.y - s.h / 2 - 3;
-      const el = tag(o, s.x, y, `${esc(shortName(u.d))}${v != null ? ` · <b>${esc(labelFmt(v))}</b>` : ''}`, { stamp: stampOf(u.d) });
+      const el = tag(o, s.x, y, `${esc(shortName(u.d))}${v != null ? `: <b>${esc(labelFmt(v))}</b>` : ''}`, { stamp: stampOf(u.d) });
       const box = () => ({ l: el.offsetLeft - el.offsetWidth / 2, r: el.offsetLeft + el.offsetWidth / 2, t: y - el.offsetHeight, b: y });
       for (let k = 0; k < 6 && placedTags.some(p => { const q = box(); return q.l < p.r && q.r > p.l && q.t < p.b && q.b > p.t; }); k++) {
         y -= el.offsetHeight + 3;

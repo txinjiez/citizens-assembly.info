@@ -1,0 +1,28 @@
+{
+  "_how_to": "Minority report excerpts for chapter 7, keyed by exact Assembly Name. 'image' is a crop of the page in assets/minority/; 'page' is the page of the final report it comes from; 'note' is shown under the frame.",
+  "Forest County Community Assembly on Housing": {
+    "image": "assets/minority/forest-county-community-assembly-on-housing.jpg",
+    "page": 7,
+    "note": "One recommendation, 50% support."
+  },
+  "Dodgeville Community Assembly on Housing": {
+    "image": "assets/minority/dodgeville-community-assembly-on-housing.jpg",
+    "page": 6,
+    "note": "Four recommendations, 39% to 50% support."
+  },
+  "Snohomish Civic Assembly on AI": {
+    "image": "assets/minority/snohomish-civic-assembly-on-ai.jpg",
+    "page": 33,
+    "note": "One proposal, 34% support."
+  },
+  "Lexington Civic Assembly": {
+    "image": "assets/minority/lexington-civic-assembly.jpg",
+    "page": 3,
+    "note": "The report says a minority report is being written and will be added."
+  },
+  "Cambridge Civic Assembly on Public Safety Technologies": {
+    "image": null,
+    "page": null,
+    "note": "The final report is not published yet (the tracker lists December 15, 2026)."
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "_how_to": "Official meeting dates per assembly, keyed by exact Assembly Name. 'dates' are the confirmed session days (YYYY-MM-DD). 'complete' is true when every meeting day is listed. 'sources' says where the dates come from. The calendar in chapter 5 highlights these days; where the list is incomplete it also shades the span between the first and last known meeting.",
+  "Connecticut Citizens' Assembly on Property Taxes": {
+    "dates": [
+      "2026-07-11",
+      "2026-07-12",
+      "2026-08-29",
+      "2026-08-30",
+      "2026-09-19",
+      "2026-09-26",
+      "2026-10-10"
+    ],
+    "complete": false,
+    "note": "The report lists six sessions (two weekends, two one-day in person, two one-day online) from July 11 to September 26, and a final vote on October 10. One online session date is not given.",
+    "sources": [
+      "assets/media/final-report/2026_Connecticut_Property_Taxes_Report.pdf"
+    ]
+  },
+  "Oakland Civic Assembly on Transforming Oakland’s Vacant Spaces": {
+    "dates": [
+      "2026-08-22",
+      "2026-08-23",
+      "2026-09-12",
+      "2026-09-13",
+      "2026-10-03",
+      "2026-10-04"
+    ],
+    "complete": true,
+    "sources": [
+      "assets/media/final-report/2026_Oakland_Vacant_Spaces_Report.pdf"
+    ]
+  },
+  "Utah Solutions Forum on AI": {
+    "dates": [
+      "2026-09-18",
+      "2026-09-19"
+    ],
+    "complete": true,
+    "sources": [
+      "assets/media/final-report/2026_Utah_AI_Data_Centers_Preliminary_Report.pdf"
+    ]
+  },
+  "Cambridge Civic Assembly on Public Safety Technologies": {
+    "dates": [
+      "2026-10-24",
+      "2026-11-07",
+      "2026-11-21",
+      "2026-12-05"
+    ],
+    "complete": true,
+    "sources": [
+      "https://www.cambridgema.gov/news/2026/09/cityofcambridgelaunchingitsfirstcivicassemblyonsurveillancetechnology"
+    ]
+  },
+  "Maine Citizens' Assembly on Education Priorities 2026": {
+    "dates": [
+      "2026-06-17",
+      "2026-06-18",
+      "2026-08-28"
+    ],
+    "complete": true,
+    "sources": [
+      "https://mecitizensassembly.pages.dev/faq.html"
+    ]
+  },
+  "Hughes Civic Assembly": {
+    "dates": [
+      "2025-04-12",
+      "2025-04-13",
+      "2025-05-03",
+      "2025-05-04"
+    ],
+    "complete": true,
+    "sources": [
+      "https://www.fcgov.com/news/?id=8826",
+      "assets/media/final-report/2025_Fort_Collins_Hughes_Site_Report.pdf"
+    ]
+  },
+  "Deschutes Civic Assembly on Youth Homelessness": {
+    "dates": [
+      "2024-09-14",
+      "2024-09-15",
+      "2024-10-04",
+      "2024-10-05",
+      "2024-10-06"
+    ],
+    "complete": true,
+    "note": "Sources describe four and a half days; the tracker records 4.",
+    "sources": [
+      "https://demnext.org/projects/deschutes-civic-assembly"
+    ]
+  },
+  "Raleigh Civic Assembly": {
+    "dates": [
+      "2026-01-10",
+      "2026-01-24",
+      "2026-01-31",
+      "2026-02-07",
+      "2026-02-21",
+      "2026-02-28"
+    ],
+    "complete": true,
+    "note": "January 24 to February 28 from the city's event listings; January 10 is the tracker's start date.",
+    "sources": [
+      "https://raleighnc.gov/planning/events/reflecting-raleigh-civic-assembly"
+    ]
+  },
+  "Lexington Civic Assembly": {
+    "dates": [
+      "2026-03-01",
+      "2026-03-14",
+      "2026-03-26",
+      "2026-03-29"
+    ],
+    "complete": false,
+    "note": "Orientation March 1, session 4 March 14, public input March 26, final recommendations March 29. The other session dates were not found.",
+    "sources": [
+      "https://www.wuky.org/wuky-news/2026-03-01/civic-assembly-members-now-understand-the-assignment-as-panel-goes-through-orientation",
+      "https://www.wuky.org/wuky-news/2026-03-25/civic-assembly-to-hear-public-input-ahead-of-final-deliberations-on-city-charter"
+    ]
+  },
+  "Culver City Assembly on Public Budget Participation": {
+    "dates": [
+      "2026-05-14",
+      "2026-05-15",
+      "2026-05-16"
+    ],
+    "complete": false,
+    "note": "The city council summary gives May 14 to 16. The tracker records 6 days ending June 18; the remaining dates were not found.",
+    "sources": [
+      "https://www.culvercity.gov/News/City-Council-Meeting-Summary-6-22-26"
+    ]
+  },
+  "Los Angeles City Charter Assembly": {
+    "dates": [
+      "2026-02-28",
+      "2026-03-08"
+    ],
+    "complete": false,
+    "note": "The final recommendations say the assembly met between February 28 and March 8; the dates in between were not found.",
+    "sources": [
+      "assets/media/final-report/2026_Los_Angeles_City_Charter_Report.pdf"
+    ]
+  },
+  "Akron Civic Assembly on Housing": {
+    "dates": [
+      "2026-03-14",
+      "2026-05-14"
+    ],
+    "complete": false,
+    "note": "Deliberation ran March 14 to May 14 (final vote); the dates in between were not found.",
+    "sources": [
+      "assets/media/final-report/2026_Akron_Housing_Report.pdf"
+    ]
+  },
+  "Red Wing Minnesota Community Assembly Project": {
+    "dates": [
+      "2017-06-09",
+      "2017-07-09"
+    ],
+    "complete": false,
+    "note": "Three weekends between June 9 and July 9, 2017; the weekend dates were not found.",
+    "sources": [
+      "https://jefferson-center.org/mn-community-assembly/"
+    ]
+  },
+  "Milwaukee Community Assembly on Housing": {
+    "dates": [
+      "2026-11-14"
+    ],
+    "complete": true,
+    "sources": [
+      "tracker"
+    ]
+  },
+  "Forest County Community Assembly on Housing": {
+    "dates": [
+      "2026-11-07"
+    ],
+    "complete": true,
+    "sources": [
+      "tracker"
+    ]
+  },
+  "Dodgeville Community Assembly on Housing": {
+    "dates": [
+      "2026-10-10"
+    ],
+    "complete": true,
+    "sources": [
+      "tracker"
+    ]
+  },
+  "Kenosha County Community Assembly on Housing": {
+    "dates": [
+      "2026-10-03"
+    ],
+    "complete": true,
+    "sources": [
+      "tracker"
+    ]
+  }
+}

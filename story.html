@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Invitation &mdash; Citizens&rsquo; Assembly Directory</title>
+<title>Citizens&rsquo; Assemblies Visual Essay</title>
 <link rel="icon" href="CA-info-favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
 <nav class="sitenav">
   <a class="brand" href="index.html">Citizens&rsquo; Assembly Directory</a>
   <a class="navlink" href="index.html">Map</a>
-  <a class="navlink current" href="story.html">Story</a>
+  <a class="navlink current" href="story.html">Visual Essay</a>
   <a class="navlink" href="about.html">About</a>
   <a class="navlink" href="resources.html">Resources</a>
 </nav>
@@ -28,7 +28,7 @@
         <svg class="overlay-svg" id="overlaySvg" aria-hidden="true"></svg>
         <div class="env-layer" id="envLayer" role="group" aria-label="Assemblies, one envelope each"></div>
         <div class="overlay-html" id="overlayHtml"></div>
-        <div class="map-key" id="mapKey" aria-hidden="true"></div>
+        <div class="map-key" id="mapKey"></div>
       </div>
     </div>
 
@@ -44,31 +44,87 @@
 
       <div class="step" data-step="honeycomb">
         <div class="step-card">
-          <p>The tracker lists <b data-stat="n"></b> assemblies from <b data-stat="yearMin"></b> to <b data-stat="yearMax"></b>: <b data-stat="nLocal"></b> in <b data-stat="nStates"></b> states and <b data-stat="nNational"></b> national or multi-state.</p>
+          <p>The <a href="index.html">Citizens&rsquo; Assembly Directory</a> tracks <b data-stat="n"></b> assemblies from <b data-stat="yearMin"></b> to <b data-stat="yearMax"></b>.</p>
+          <p><b data-stat="nLocal"></b> in <b data-stat="nStates"></b> states and <b data-stat="nNational"></b> national or multi-state.</p>
         </div>
       </div>
 
-      <div class="step" data-step="media0">
+      <!-- 0, continued. What is a citizens' assembly? -->
+      <div class="step" data-step="what">
         <div class="step-card">
-          <div class="media-slot" data-video="assets/video/opening.mp4">
-            <div class="placeholder"><span class="ph-hex"></span><span>Opening video</span></div>
-          </div>
-          <div class="placeholder taxonomy-slot"><span class="ph-hex"></span><span>Types of assemblies (coming soon)</span></div>
+          <p class="kicker">What is a citizens&rsquo; assembly?</p>
+          <h2 class="what-h">So, what are citizens&rsquo; assemblies?</h2>
+          <p>The Democracy Institute at The Ohio State University describes how a citizens&rsquo; assembly works in six parts.</p>
+        </div>
+      </div>
+      <div class="step" data-step="how-1">
+        <div class="step-card quote-card">
+          <p class="kicker">How it works, 1 of 6</p>
+          <h3 class="what-h3"><span class="wh-step-n">1</span>Random Selection</h3>
+          <blockquote>&ldquo;Members are chosen via a &ldquo;democratic lottery&rdquo; (i.e., sortition) to reflect community diversity (on criteria such as age, gender, geography, socio-economics), reaching past the &lsquo;usual suspects&rsquo; of public engagement. Assembly size varies, with usually between 36-60 participants&rdquo;</blockquote>
+          <cite>From <a href="https://democracyinstitute.osu.edu/citizens-assembly" target="_blank" rel="noopener">Citizens&rsquo; Assembly, Democracy Institute, The Ohio State University</a></cite>
+        </div>
+      </div>
+      <div class="step" data-step="how-2">
+        <div class="step-card quote-card">
+          <p class="kicker">How it works, 2 of 6</p>
+          <h3 class="what-h3"><span class="wh-step-n">2</span>Clear Mandate</h3>
+          <blockquote>&ldquo;The mandating body (governmental) defines a specific policy question or contentious public problem to address.&rdquo;</blockquote>
+          <cite>From <a href="https://democracyinstitute.osu.edu/citizens-assembly" target="_blank" rel="noopener">Citizens&rsquo; Assembly, Democracy Institute, The Ohio State University</a></cite>
+        </div>
+      </div>
+      <div class="step" data-step="how-3">
+        <div class="step-card quote-card">
+          <p class="kicker">How it works, 3 of 6</p>
+          <h3 class="what-h3"><span class="wh-step-n">3</span>Time to Learn</h3>
+          <blockquote>&ldquo;Participants meet over several sessions (e.g. six day-long meetings across several months) to consider and reason together. They receive balanced information from experts, community stakeholders and those with lived experience and can request additional information.&rdquo;</blockquote>
+          <cite>From <a href="https://democracyinstitute.osu.edu/citizens-assembly" target="_blank" rel="noopener">Citizens&rsquo; Assembly, Democracy Institute, The Ohio State University</a></cite>
+        </div>
+      </div>
+      <div class="step" data-step="how-4">
+        <div class="step-card quote-card">
+          <p class="kicker">How it works, 4 of 6</p>
+          <h3 class="what-h3"><span class="wh-step-n">4</span>Facilitated Deliberation</h3>
+          <blockquote>&ldquo;Skilled, independent deliberative facilitation fosters active listening and respectful exchange with all voices being heard as collective intelligence emerges.&rdquo;</blockquote>
+          <cite>From <a href="https://democracyinstitute.osu.edu/citizens-assembly" target="_blank" rel="noopener">Citizens&rsquo; Assembly, Democracy Institute, The Ohio State University</a></cite>
+        </div>
+      </div>
+      <div class="step" data-step="how-5">
+        <div class="step-card quote-card">
+          <p class="kicker">How it works, 5 of 6</p>
+          <h3 class="what-h3"><span class="wh-step-n">5</span>Independent Recommendations</h3>
+          <blockquote>&ldquo;Participants develop recommendations based on considered judgment and prepare a final report of all recommendations with rough consensus.&rdquo;</blockquote>
+          <cite>From <a href="https://democracyinstitute.osu.edu/citizens-assembly" target="_blank" rel="noopener">Citizens&rsquo; Assembly, Democracy Institute, The Ohio State University</a></cite>
+        </div>
+      </div>
+      <div class="step" data-step="how-6">
+        <div class="step-card quote-card">
+          <p class="kicker">How it works, 6 of 6</p>
+          <h3 class="what-h3"><span class="wh-step-n">6</span>Public Accountability</h3>
+          <blockquote>&ldquo;A clear plan or time-frame for the mandating body to absorb and respond to final recommendations ensures the process has meaningful policy impact.&rdquo;</blockquote>
+          <cite>From <a href="https://democracyinstitute.osu.edu/citizens-assembly" target="_blank" rel="noopener">Citizens&rsquo; Assembly, Democracy Institute, The Ohio State University</a></cite>
+          <p class="note">Learn more: <a href="https://en.wikipedia.org/wiki/Citizens%27_assembly" target="_blank" rel="noopener">Citizens&rsquo; assembly on Wikipedia &#8599;</a> and <a href="https://participedia.net/method/citizens-assembly" target="_blank" rel="noopener">Citizens&rsquo; assembly on Participedia &#8599;</a></p>
+        </div>
+      </div>
+      <div class="step" data-step="taxonomy">
+        <div class="step-card">
+          <p class="kicker">Taxonomy of citizens&rsquo; assemblies</p>
+          <p>Other names and variations of deliberative mini-publics include citizens&rsquo; jury, citizens&rsquo; panel, people&rsquo;s panel, people&rsquo;s jury, policy jury, consensus conference and citizens&rsquo; convention. Other types include forums and civic assemblies.</p>
+          <p>For the purposes of this project, we look at the broad concept of citizens&rsquo; assemblies.</p>
+          <div class="placeholder taxonomy-slot"><span class="ph-hex"></span><span>Taxonomy of citizens&rsquo; assemblies (coming soon)</span></div>
         </div>
       </div>
 
-      <div class="step" data-step="scatter">
-        <div class="step-card">
-          <p>Each of these is an invitation. Click one to learn more.</p>
-        </div>
-      </div>
 
       <!-- 1. The mailbox -->
       <div class="step" data-step="mailbox">
         <div class="step-card">
-          <p class="kicker">1 &middot; The mailbox</p>
+          <p class="kicker">1 The mailbox</p>
           <p>Each envelope represents one assembly.</p>
+          <p>Click on an invitation to learn more.</p>
+          <div class="pill-row"><button type="button" class="pill-btn" id="mailboxToggle" aria-pressed="false">Open the mailbox</button></div>
           <p class="note">Envelopes paraphrase original mandates and questions.</p>
+          <p class="note"><span class="legend-post" aria-hidden="true">2025</span>A red postmark means you can view the official invitation letter.</p>
         </div>
       </div>
 
@@ -78,16 +134,11 @@
         </div>
       </div>
 
-      <div class="step" data-step="tap">
-        <div class="step-card">
-          <p>Tap any envelope to open it.</p>
-        </div>
-      </div>
 
       <!-- 2. Choose -->
       <div class="step" data-step="choose">
         <div class="step-card">
-          <p class="kicker">2 &middot; Choose your invitations</p>
+          <p class="kicker">2 Choose your invitations</p>
           <p>Pick two or three envelopes to follow. Their stamps stay with you to the end.</p>
           <div class="pill-row" id="presetButtons"></div>
           <div class="picked" id="picked" aria-live="polite"></div>
@@ -98,8 +149,7 @@
       <!-- 3. The mailbox -->
       <div class="step" data-step="mail-open">
         <div class="step-card">
-          <p class="kicker">3 &middot; The mailbox: who gets invited?</p>
-          <p><b data-fill="mailLeadName"></b> mailed <b data-fill="mailLeadSent"></b> invitations.</p>
+                    <p><b data-fill="mailLeadName"></b> mailed <b data-fill="mailLeadSent"></b> invitations.</p>
           <p>Across the <b data-fill="sentN"></b> assemblies that record it, mailings ranged from <b data-fill="sentMin"></b> to <b data-fill="sentMax"></b> invitations.</p>
           <p class="note" data-fill="mailLeadNote"></p>
         </div>
@@ -108,11 +158,12 @@
       <div class="step" data-step="mail-guess">
         <div class="step-card">
           <p>Guess first: how many letters did <b data-fill="perSeatName"></b> mail for each seat it filled?</p>
-          <label class="guess">
-            <input type="range" id="perSeatGuess" min="0" max="100" value="50" aria-label="Your guess: letters per seat">
-            <output id="perSeatGuessOut"></output>
-          </label>
-          <button type="button" class="pill-btn solid" id="perSeatReveal">Reveal</button>
+          <div class="counter" role="group" aria-label="Your guess: letters per seat">
+            <button type="button" class="counter-btn" id="perSeatLess" aria-label="Fewer letters">&minus;</button>
+            <output id="perSeatGuessOut" aria-live="polite"></output>
+            <button type="button" class="counter-btn" id="perSeatMore" aria-label="More letters">+</button>
+          </div>
+          <button type="button" class="pill-btn solid" id="perSeatReveal">Open the mailbag</button>
           <p id="perSeatAnswer" hidden>About <b data-fill="perSeatValue"></b> letters per seat.</p>
           <p class="note" data-fill="perSeatNote"></p>
         </div>
@@ -146,7 +197,7 @@
       <!-- 4. The seat -->
       <div class="step" data-step="seat-open">
         <div class="step-card">
-          <p class="kicker">4 &middot; The seat: who participates?</p>
+          <p class="kicker">4 The seat: who participates?</p>
           <p><b data-fill="seatLeadName"></b> seated <b data-fill="seatLeadCount"></b> residents. Outlined seats were planned but not filled.</p>
           <p class="note" data-fill="seatLeadNote"></p>
         </div>
@@ -196,7 +247,7 @@
       <!-- 5. The calendar -->
       <div class="step" data-step="cal-open">
         <div class="step-card">
-          <p class="kicker">5 &middot; The calendar: what does it ask of people?</p>
+          <p class="kicker">5 The calendar: what does it ask of people?</p>
           <p><b data-fill="calLeadName"></b> met on <b data-fill="calLeadDays"></b> days, <span data-fill="calLeadHours"></span>.</p>
           <p class="note" data-fill="calLeadNote"></p>
         </div>
@@ -222,23 +273,15 @@
       <!-- 6. The table -->
       <div class="step" data-step="dec-threshold">
         <div class="step-card">
-          <p class="kicker">6 &middot; The table: how do people decide?</p>
+          <p class="kicker">6 The table: how do people decide?</p>
           <p>To pass, a recommendation needed between <b data-fill="thrMin"></b> and <b data-fill="thrMax"></b> support. Only <b data-fill="thrN"></b> assemblies record a threshold.</p>
-        </div>
-      </div>
-
-      <div class="step" data-step="dec-gaps">
-        <div class="step-card">
-          <p>On average, only <b data-fill="procPct"></b> of the process fields are filled in.</p>
-          <p class="note">What to collect next:</p>
-          <ul class="collect" id="collectList"></ul>
         </div>
       </div>
 
       <!-- 7. The report -->
       <div class="step" data-step="rep-sprawl">
         <div class="step-card">
-          <p class="kicker">7 &middot; The report: what did the citizens come up with?</p>
+          <p class="kicker">7 The report: what did the citizens come up with?</p>
           <p><b data-fill="repN"></b> assemblies have a final report on file. Tap one to read it.</p>
           <p class="note">Covers show each report&rsquo;s first page; plain covers are placeholders where we don&rsquo;t have the file yet.</p>
         </div>
@@ -259,18 +302,57 @@
       <!-- 8. Media -->
       <div class="step" data-step="media">
         <div class="step-card">
-          <p class="kicker">8 &middot; In the news</p>
+          <p class="kicker">8 In the news</p>
           <p>What is the media saying about specific assemblies?</p>
-          <p class="note">This is non-exhaustive.</p>
+        </div>
+      </div>
+
+      <!-- 8, continued. The newsstand -->
+      <div class="step step-wide" data-step="newsstand">
+        <div class="step-card wide-card" id="newsstand">
+          <p class="kicker">The newsstand</p>
+          <h2 class="wide-h">Every story found, from <span data-fill="nsOutlets"></span> outlets</h2>
+          <p><b data-fill="nsItems"></b> news stories, columns and official posts about <b data-fill="nsAsm"></b> of the <span data-fill="nsTracked"></span> assemblies in the research tracker. More coverage does not mean more success.</p>
+          <div class="ns-controls" role="search" aria-label="Filter the newsstand">
+            <label>Search<input type="search" id="nsSearch" placeholder="Headline, outlet or summary" autocomplete="off"></label>
+            <label>Assembly<select id="nsAsm"></select></label>
+            <label>Year<select id="nsYear"></select></label>
+            <label>Topic<select id="nsTopic"></select></label>
+            <label>Source type<select id="nsType"></select></label>
+          </div>
+          <div class="pill-row" role="group" aria-label="View">
+            <button type="button" class="pill-btn" data-view="gallery" aria-pressed="true">Gallery</button>
+            <button type="button" class="pill-btn" data-view="timeline" aria-pressed="false">By date</button>
+            <button type="button" class="pill-btn ns-reset" id="nsReset">Clear filters</button>
+          </div>
+          <p class="note" id="nsCount" aria-live="polite"></p>
+          <div id="nsResults"></div>
+          <button type="button" class="pill-btn ns-more" id="nsMore" hidden>Show more</button>
+        </div>
+      </div>
+
+      <!-- 8, continued. Case files -->
+      <div class="step step-wide" data-step="cases">
+        <div class="step-card wide-card" id="cases">
+          <p class="kicker">What happened next?</p>
+          <h2 class="wide-h">What are the impacts of assemblies?</h2>
+          <p>The results for this section are preliminary. WIP!</p>
+          <div class="case-pick" role="group" aria-label="Choose a case" id="casePick"></div>
+          <article class="case" id="caseBody" aria-live="polite"></article>
         </div>
       </div>
 
       <!-- 9. The reply (placeholder) -->
       <div class="step" data-step="impact">
         <div class="step-card">
-          <p class="kicker">9 &middot; The reply: what comes back?</p>
+          <p class="kicker">9 The reply: what comes back?</p>
           <p><b data-fill="replyOnRecord"></b> assemblies have a documented government response. The other piles show why a reply is missing.</p>
           <ul class="collect" id="replyTallies"></ul>
+          <details class="why" id="why">
+            <summary>Why this assessment?</summary>
+            <label class="focus-pick"><span>Assembly</span><select id="whyPick"></select></label>
+            <div id="whyBody"></div>
+          </details>
           <div class="placeholder barometer-slot"><span class="ph-hex"></span><span>Impact barometer (coming soon)</span></div>
         </div>
       </div>
@@ -279,29 +361,44 @@
       <div class="step" data-step="end">
         <div class="step-card">
           <p class="kicker">Back to the table</p>
-          <p>Every invitation leaves a trail. Here is how many assemblies <span data-fill="trailVerb"></span> each stage.</p>
-          <div class="pill-row" id="trailMode" role="group" aria-label="Show">
-            <button type="button" class="pill-btn" data-mode="promised" aria-pressed="false">What was promised</button>
-            <button type="button" class="pill-btn" data-mode="documented" aria-pressed="true">What was documented</button>
-            <button type="button" class="pill-btn" data-mode="unknown" aria-pressed="false">What remains unknown</button>
-          </div>
-          <ul class="trail-counts" id="trailCounts"></ul>
-          <p class="note">Dots on each envelope, left to right: participation, deliberation, recommendations, response, documented action. &ldquo;Promised&rdquo; means the tracker records a plan: a target size, scheduled dates, a mandate or a government sponsor.</p>
+          <p>This is what we know about Citizens&rsquo; Assemblies in the U.S.</p>
         </div>
       </div>
     </div>
   </section>
   <section class="credits">
     <h2>Credits</h2>
-    <p>Created by Tina Zeng.</p>
-    <p>Dataset: <a href="https://docs.google.com/spreadsheets/d/1yIhPLmMmD_bRQE3Sl5daMjdFC8zWnlrfMYLYI7q8KMQ/edit?usp=sharing" target="_blank" rel="noopener">US Citizens&rsquo; Assemblies tracker</a>. Every number on this page is calculated from it when the page loads.</p>
-    <p class="note">Envelopes, seats, letters and reports are illustrations built from tracker fields, not reproductions of real documents, except the report covers and letters marked as real. Short questions are editorial paraphrases.</p>
+    <p>Created by Tina Zeng, with the help of Claude Code and ChatGPT.</p>
+    <p>Dataset: <a href="https://docs.google.com/spreadsheets/d/1yIhPLmMmD_bRQE3Sl5daMjdFC8zWnlrfMYLYI7q8KMQ/edit?usp=sharing" target="_blank" rel="noopener">US Citizens&rsquo; Assemblies tracker</a>.</p>
+    <p>&ldquo;How it works&rdquo; is quoted from <a href="https://democracyinstitute.osu.edu/citizens-assembly" target="_blank" rel="noopener">Citizens&rsquo; Assembly</a>, Democracy Institute, The Ohio State University.</p>
+    <h3 class="explore-h">Explore the rest of the site</h3>
+    <nav class="explore" aria-label="Explore the website">
+      <a class="pill-btn explore-btn" href="index.html">Map of assemblies</a>
+      <a class="pill-btn explore-btn" href="about.html">About the directory</a>
+      <a class="pill-btn explore-btn" href="resources.html">Resources</a>
+    </nav>
   </section>
 </main>
+
+<footer>
+  <div>
+    <div><span>Last updated December 2026</span></div>
+  </div>
+  <div class="footer-links">
+    <a href="about.html">About</a>
+    <a href="resources.html">Resources</a>
+    <a href="mailto:tina.zeng@yale.edu">Contact</a>
+  </div>
+</footer>
 
 <dialog class="env-dialog" id="envDialog" aria-labelledby="envDialogTitle">
   <button class="dialog-close" id="envDialogClose" aria-label="Close">&times;</button>
   <div id="envDialogBody"></div>
+</dialog>
+
+<dialog class="env-dialog news-dialog" id="newsDialog" aria-labelledby="newsDialogTitle">
+  <button class="dialog-close" id="newsDialogClose" aria-label="Close">&times;</button>
+  <div id="newsDialogBody"></div>
 </dialog>
 
 <p class="load-error" id="loadError" hidden>The story's data could not load. Open this page through a web server (for example, the live site) rather than as a local file.</p>

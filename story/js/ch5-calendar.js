@@ -26,12 +26,25 @@ function formatKey(f) {
 const hasDates = d => d.days != null && d.startISO && d.endISO;
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
-// Month grids from the first meeting to the last. The tracker records only those two dates,
-// so the days between are shaded as the span, not as meetings.
+// Official meeting dates (data/sessions.json), where we found them.
+let SESSIONS = {};
+function meetings(d) {
+  const s = SESSIONS[d.key];
+  if (s && s.dates && s.dates.length) {
+    const dates = [...s.dates].sort();
+    return { dates, complete: !!s.complete, first: dates[0], last: dates[dates.length - 1], sources: s.sources || [] };
+  }
+  // Only the tracker's first and last dates are known.
+  return { dates: [d.startISO, d.endISO], complete: d.startISO === d.endISO, first: d.startISO, last: d.endISO, sources: ['tracker'], trackerOnly: true };
+}
+
+// Month grids from the first meeting to the last. Known meeting days are filled; when the list is
+// incomplete, the days between the first and last known meeting are shaded as the span.
 function drawCalendar(o, d, box, color) {
-  const [y0, m0] = d.startISO.split('-').map(Number);
-  const [y1, m1] = d.endISO.split('-').map(Number);
-  const start = d.startISO, end = d.endISO;
+  const mt = meetings(d);
+  const [y0, m0] = mt.first.split('-').map(Number);
+  const [y1, m1] = mt.last.split('-').map(Number);
+  const start = mt.first, end = mt.last, on = new Set(mt.dates);
   let months = [];
   for (let y = y0, m = m0; y < y1 || (y === y1 && m <= m1); m === 12 ? (y++, m = 1) : m++) months.push([y, m]);
   const skipped = months.length > 6;
@@ -61,8 +74,8 @@ function drawCalendar(o, d, box, color) {
       const k = first + day - 1;
       const cx = x + (k % 7) * cell, cy = y + 38 + Math.floor(k / 7) * cell;
       const t = iso(yy, mm, day);
-      const edge = t === start || t === end;
-      const inSpan = t > start && t < end;
+      const edge = on.has(t);
+      const inSpan = !mt.complete && t > start && t < end;
       g.append('rect').attr('x', cx + 1).attr('y', cy + 1).attr('width', cell - 2).attr('height', cell - 2).attr('rx', 3)
         .attr('class', edge ? 'cal-edge' : inSpan ? 'cal-span' : 'cal-day')
         .style('fill', edge ? color : null);
@@ -73,7 +86,8 @@ function drawCalendar(o, d, box, color) {
   return oy + rows * mh + (rows - 1) * gap;
 }
 
-export function init(ctx) {
+export async function init(ctx) {
+  SESSIONS = await window.d3.json('data/sessions.json').catch(() => ({}));
   document.getElementById('calMetric').addEventListener('click', e => {
     const b = e.target.closest('[data-metric]');
     if (!b) return;
@@ -114,10 +128,15 @@ export const steps = {
     if (l.d) {
       const color = stampOf(l.d) || '#0cb8ae';
       const bottom = drawCalendar(o, l.d, { x: W * 0.05, y: 16, w: W * 0.9, h: t.y - 96 }, color);
-      const between = Math.max(0, l.d.days - (l.d.startISO === l.d.endISO ? 1 : 2));
-      tag(o, W / 2, bottom + 10,
-        `<span class="key-sq" style="background:${color}"></span> first and last meeting` +
-        (between ? ` · <span class="key-sq span"></span> the other ${between} meeting day${between === 1 ? '' : 's'} fall in this span; the tracker doesn't record which` : ''),
+      const mt = meetings(l.d);
+      const missing = Math.max(0, l.d.days - mt.dates.length);
+      const src = mt.sources.map(u => u === 'tracker' ? 'the tracker' : /^https?:/.test(u) ? new URL(u).hostname.replace(/^www\./, '') : 'the final report');
+      const key = mt.trackerOnly
+        ? `<span class="key-sq" style="background:${color}"></span> first and last meeting` +
+          (missing ? `; <span class="key-sq span"></span> ${missing === 1 ? 'the other meeting day falls' : `the other ${missing} meeting days fall`} in this span; its date${missing === 1 ? ' wasn\'t' : 's weren\'t'} found` : '')
+        : `<span class="key-sq" style="background:${color}"></span> ${mt.complete ? 'meeting day' : 'confirmed meeting day'}` +
+          (!mt.complete ? `; <span class="key-sq span"></span> ${missing ? `${missing} more meeting day${missing === 1 ? ' falls' : 's fall'} in this span; ` : ''}dates not found` : '');
+      tag(o, W / 2, bottom + 10, `${key}<br><span class="cal-src">Dates from ${[...new Set(src)].join(' and ')}</span>`,
         { cls: 'legend-tag wrap-tag', anchor: 'top' });
     }
     ctx.apply(spec);
@@ -156,17 +175,19 @@ export const steps = {
 
   'cal-format': ctx => {
     const by = k => ctx.units.filter(u => formatKey(u.d.format) === k);
+    // Isotype: a person for in person, a person on a screen for online, and half person, half computer for hybrid.
     const groups = [
-      { label: 'in person', items: by('inperson'), format: 'inperson' },
-      { label: 'hybrid', items: by('hybrid'), format: 'hybrid' },
-      { label: 'online', items: by('online'), format: 'online' },
+      { label: 'in person', items: by('inperson'), icon: 'person' },
+      { label: 'hybrid', items: by('hybrid'), icon: 'hybrid' },
+      { label: 'online', items: by('online'), icon: 'screen' },
       { label: 'format not recorded', items: by(null), unknown: true }
     ];
-    const spec = groupPiles(ctx.o, groups, ctx.W, ctx.H, { form: 'strip', aspect: 1.6, maxSize: 34 });
+    const spec = groupPiles(ctx.o, groups, ctx.W, ctx.H, { form: 'icon', aspect: 40 / 24, maxSize: 96 });
     groups.forEach(g => g.items.forEach(u => {
       const s = spec.get(u.d.slug);
-      s.format = g.format || null;
-      s.cell = s.w / 3;
+      if (g.icon) { s.icon = g.icon; return; }
+      // Not recorded: the usual "?" pile chip.
+      s.form = 'chip'; s.h *= 1.1; s.w = s.h * 0.875;
     }));
     ctx.apply(spec);
   }
